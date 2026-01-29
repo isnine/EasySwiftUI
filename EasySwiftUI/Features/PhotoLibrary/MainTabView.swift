@@ -14,15 +14,10 @@ struct MainTabView: View {
     @State private var selectedSmartCategory: SmartAlbumCategory = .category
     
     var body: some View {
-        TabView() {
-            // Photos tab with custom content
+        TabView {
             Tab("照片", systemImage: "photo.fill") {
                 PhotoLibraryContentView(isSelectionMode: $isSelectionMode)
-//                List(0..<50, id: \.self) { index in
-//                          Text("Item \(index)")
-//                      }
             }
-
 
             Tab("智能", systemImage: "atom") {
                 SmartAlbumView(selectedCategory: $selectedSmartCategory)
@@ -32,27 +27,12 @@ struct MainTabView: View {
                 LocalAlbumView()
             }
 
-            // Search tab with role
             Tab(role: .search) {
                 SearchView(searchText: $searchText)
             }
         }
-        .tabViewStyle(.sidebarAdaptable)
+        .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory {
-            HStack {
-                Image(systemName: "play.fill")
-                Text("Now Playing")
-                Spacer()
-                Button(action: {}) {
-                    Image(systemName: "forward.fill")
-                }
-            }
-            .padding(.horizontal)
-        }
-        .tabBarMinimizeBehavior(.onScrollDown)
-        .searchable(text: $searchText)
-        .tabBarMinimizeBehavior(.onScrollDown)
-        .tabViewBottomAccessory() {
             SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
         }
     }
