@@ -40,7 +40,7 @@ struct MainTabView: View {
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: selectedTab == .smartAlbums) {
-            SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
+                SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
         }
     }
 }

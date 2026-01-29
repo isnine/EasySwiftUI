@@ -18,6 +18,7 @@ struct SmartAlbumView: View {
     @State private var recognitionService = PhotoRecognitionService()
     @State private var thingsViewModel = ThingsAlbumViewModel()
     @State private var categoryViewModel = CategoryAlbumViewModel()
+    @State private var typesViewModel = TypesAlbumViewModel()
     @State private var hasScannedBefore = false
     @State private var showScanPrompt = true
     
@@ -26,26 +27,35 @@ struct SmartAlbumView: View {
         GridItem(.flexible(), spacing: 12)
     ]
     
+    /// Computed property to determine if scan prompt should be shown
+    private var shouldShowScanPrompt: Bool {
+        selectedCategory != .types && showScanPrompt && recognitionService.pendingCount > 0 && !hasScannedBefore
+    }
+    
     var body: some View {
         NavigationStack {
-            Group {
-                if showScanPrompt && recognitionService.pendingCount > 0 && !hasScannedBefore {
-                    scanPromptView
-                } else {
-                    albumGridView
+            contentView
+                .navigationTitle("智能")
+                .background(Color(.systemGroupedBackground))
+                .task {
+                    await checkScanStatus()
                 }
-            }
-            .navigationTitle("智能")
-            .background(Color(.systemGroupedBackground))
-            .task {
-                await checkScanStatus()
-            }
-            .onChange(of: selectedCategory) { _, _ in
-                reloadAlbums()
-            }
-            .onAppear {
-                setupRefreshCallback()
-            }
+                .onChange(of: selectedCategory) { _, _ in
+                    reloadAlbums()
+                }
+                .onAppear {
+                    setupRefreshCallback()
+                }
+        }
+    }
+    
+    /// Main content view that switches based on category and scan state
+    @ViewBuilder
+    private var contentView: some View {
+        if shouldShowScanPrompt {
+            scanPromptView
+        } else {
+            albumGridView
         }
     }
     
@@ -121,8 +131,7 @@ struct SmartAlbumView: View {
                 case .things:
                     thingsAlbumsContent
                 case .types:
-                    // TODO: Implement types
-                    emptyPlaceholder
+                    typesAlbumsContent
                 }
             }
             .padding(.horizontal, 16)
@@ -225,6 +234,54 @@ struct SmartAlbumView: View {
         }
     }
     
+    // MARK: - Types Albums Content
+    
+    @ViewBuilder
+    private var typesAlbumsContent: some View {
+        if typesViewModel.isLoading {
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .padding(.top, 100)
+        } else if typesViewModel.albums.isEmpty {
+            typesEmptyPlaceholder
+        } else {
+            ForEach(typesViewModel.albums) { album in
+                NavigationLink(destination: AlbumPhotoListView(
+                    title: album.name,
+                    photoIds: album.photoIds
+                )) {
+                    SmartAlbumCardView(
+                        title: album.name,
+                        subtitle: "\(album.photoCount) 张照片",
+                        icon: album.icon,
+                        coverPhotoId: album.coverPhotoId
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+    
+    // MARK: - Types Empty Placeholder
+    
+    private var typesEmptyPlaceholder: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "photo.badge.checkmark")
+                .font(.system(size: 48))
+                .foregroundStyle(.secondary)
+            
+            Text("暂无类型相册")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            Text("系统智能相册将在这里显示")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 100)
+    }
+    
     // MARK: - Empty Placeholder
     
     private var emptyPlaceholder: some View {
@@ -297,8 +354,8 @@ struct SmartAlbumView: View {
             print("Failed to check scan status: \(error)")
         }
         
-        // Load albums if we have data
-        if hasScannedBefore {
+        // Load albums if we have data or if we're on types tab (types don't need scanning)
+        if hasScannedBefore || selectedCategory == .types {
             reloadAlbums()
         }
     }
@@ -317,7 +374,7 @@ struct SmartAlbumView: View {
         case .things:
             thingsViewModel.loadAlbums(modelContext: modelContext)
         case .types:
-            break  // TODO: Implement
+            typesViewModel.loadAlbums()
         }
     }
 }
