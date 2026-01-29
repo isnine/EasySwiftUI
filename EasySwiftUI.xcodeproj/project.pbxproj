@@ -6,17 +6,72 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CEB6F3612F2B75E000EEED46 /* AlbumCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3332F2B75E000EEED46 /* AlbumCardView.swift */; };
+		CEB6F3622F2B75E000EEED46 /* AlbumPhotoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3342F2B75E000EEED46 /* AlbumPhotoListView.swift */; };
+		CEB6F3632F2B75E000EEED46 /* PhotoAccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3352F2B75E000EEED46 /* PhotoAccessView.swift */; };
+		CEB6F3642F2B75E000EEED46 /* PhotoGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3362F2B75E000EEED46 /* PhotoGridView.swift */; };
+		CEB6F3652F2B75E000EEED46 /* LocalAlbum.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3382F2B75E000EEED46 /* LocalAlbum.swift */; };
+		CEB6F3662F2B75E000EEED46 /* LocalAlbumService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F33A2F2B75E000EEED46 /* LocalAlbumService.swift */; };
+		CEB6F3672F2B75E000EEED46 /* LocalAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F33C2F2B75E000EEED46 /* LocalAlbumView.swift */; };
+		CEB6F3682F2B75E000EEED46 /* PhotoDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F33F2F2B75E000EEED46 /* PhotoDetail.swift */; };
+		CEB6F3692F2B75E000EEED46 /* PhotoDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3412F2B75E000EEED46 /* PhotoDetailViewModel.swift */; };
+		CEB6F36A2F2B75E000EEED46 /* PhotoDetailNavBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3432F2B75E000EEED46 /* PhotoDetailNavBar.swift */; };
+		CEB6F36B2F2B75E000EEED46 /* PhotoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3442F2B75E000EEED46 /* PhotoDetailView.swift */; };
+		CEB6F36C2F2B75E000EEED46 /* PhotoToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3452F2B75E000EEED46 /* PhotoToolbar.swift */; };
+		CEB6F36D2F2B75E000EEED46 /* ThumbnailScrubber.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3462F2B75E000EEED46 /* ThumbnailScrubber.swift */; };
+		CEB6F36E2F2B75E000EEED46 /* ZoomableImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3472F2B75E000EEED46 /* ZoomableImageView.swift */; };
+		CEB6F36F2F2B75E000EEED46 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F34A2F2B75E000EEED46 /* MainTabView.swift */; };
+		CEB6F3702F2B75E000EEED46 /* PhotoLibraryContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F34B2F2B75E000EEED46 /* PhotoLibraryContentView.swift */; };
+		CEB6F3712F2B75E000EEED46 /* PhotoLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F34C2F2B75E000EEED46 /* PhotoLibraryService.swift */; };
+		CEB6F3722F2B75E000EEED46 /* PhotoThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F34D2F2B75E000EEED46 /* PhotoThumbnailView.swift */; };
+		CEB6F3732F2B75E000EEED46 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F34E2F2B75E000EEED46 /* SearchView.swift */; };
+		CEB6F3742F2B75E000EEED46 /* PhotoTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3502F2B75E000EEED46 /* PhotoTag.swift */; };
+		CEB6F3752F2B75E000EEED46 /* RecognitionCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3512F2B75E000EEED46 /* RecognitionCategory.swift */; };
+		CEB6F3762F2B75E000EEED46 /* PhotoRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3532F2B75E000EEED46 /* PhotoRecognitionService.swift */; };
+		CEB6F3772F2B75E000EEED46 /* CategoryAlbumViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3552F2B75E000EEED46 /* CategoryAlbumViewModel.swift */; };
+		CEB6F3782F2B75E000EEED46 /* ThingsAlbumViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3562F2B75E000EEED46 /* ThingsAlbumViewModel.swift */; };
+		CEB6F3792F2B75E000EEED46 /* SmartAlbumCategoryPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3582F2B75E000EEED46 /* SmartAlbumCategoryPicker.swift */; };
+		CEB6F37A2F2B75E000EEED46 /* SmartAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3592F2B75E000EEED46 /* SmartAlbumView.swift */; };
+		CEB6F37B2F2B75E000EEED46 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F35E2F2B75E000EEED46 /* ContentView.swift */; };
+		CEB6F37C2F2B75E000EEED46 /* EasySwiftUIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F35F2F2B75E000EEED46 /* EasySwiftUIApp.swift */; };
+		CEB6F37D2F2B75E000EEED46 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEB6F35D2F2B75E000EEED46 /* Assets.xcassets */; };
+		CEB6F37F2F2B75EB00EEED46 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CEB6F37E2F2B75EB00EEED46 /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		CEB6F2BF2F2A5BD300EEED46 /* EasySwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EasySwiftUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEB6F3332F2B75E000EEED46 /* AlbumCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumCardView.swift; sourceTree = "<group>"; };
+		CEB6F3342F2B75E000EEED46 /* AlbumPhotoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumPhotoListView.swift; sourceTree = "<group>"; };
+		CEB6F3352F2B75E000EEED46 /* PhotoAccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAccessView.swift; sourceTree = "<group>"; };
+		CEB6F3362F2B75E000EEED46 /* PhotoGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoGridView.swift; sourceTree = "<group>"; };
+		CEB6F3382F2B75E000EEED46 /* LocalAlbum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAlbum.swift; sourceTree = "<group>"; };
+		CEB6F33A2F2B75E000EEED46 /* LocalAlbumService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAlbumService.swift; sourceTree = "<group>"; };
+		CEB6F33C2F2B75E000EEED46 /* LocalAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAlbumView.swift; sourceTree = "<group>"; };
+		CEB6F33F2F2B75E000EEED46 /* PhotoDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetail.swift; sourceTree = "<group>"; };
+		CEB6F3412F2B75E000EEED46 /* PhotoDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailViewModel.swift; sourceTree = "<group>"; };
+		CEB6F3432F2B75E000EEED46 /* PhotoDetailNavBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailNavBar.swift; sourceTree = "<group>"; };
+		CEB6F3442F2B75E000EEED46 /* PhotoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailView.swift; sourceTree = "<group>"; };
+		CEB6F3452F2B75E000EEED46 /* PhotoToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoToolbar.swift; sourceTree = "<group>"; };
+		CEB6F3462F2B75E000EEED46 /* ThumbnailScrubber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailScrubber.swift; sourceTree = "<group>"; };
+		CEB6F3472F2B75E000EEED46 /* ZoomableImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomableImageView.swift; sourceTree = "<group>"; };
+		CEB6F34A2F2B75E000EEED46 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		CEB6F34B2F2B75E000EEED46 /* PhotoLibraryContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryContentView.swift; sourceTree = "<group>"; };
+		CEB6F34C2F2B75E000EEED46 /* PhotoLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryService.swift; sourceTree = "<group>"; };
+		CEB6F34D2F2B75E000EEED46 /* PhotoThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoThumbnailView.swift; sourceTree = "<group>"; };
+		CEB6F34E2F2B75E000EEED46 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		CEB6F3502F2B75E000EEED46 /* PhotoTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTag.swift; sourceTree = "<group>"; };
+		CEB6F3512F2B75E000EEED46 /* RecognitionCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecognitionCategory.swift; sourceTree = "<group>"; };
+		CEB6F3532F2B75E000EEED46 /* PhotoRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoRecognitionService.swift; sourceTree = "<group>"; };
+		CEB6F3552F2B75E000EEED46 /* CategoryAlbumViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryAlbumViewModel.swift; sourceTree = "<group>"; };
+		CEB6F3562F2B75E000EEED46 /* ThingsAlbumViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThingsAlbumViewModel.swift; sourceTree = "<group>"; };
+		CEB6F3582F2B75E000EEED46 /* SmartAlbumCategoryPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartAlbumCategoryPicker.swift; sourceTree = "<group>"; };
+		CEB6F3592F2B75E000EEED46 /* SmartAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartAlbumView.swift; sourceTree = "<group>"; };
+		CEB6F35D2F2B75E000EEED46 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CEB6F35E2F2B75E000EEED46 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CEB6F35F2F2B75E000EEED46 /* EasySwiftUIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EasySwiftUIApp.swift; sourceTree = "<group>"; };
+		CEB6F37E2F2B75EB00EEED46 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		CEB6F2C12F2A5BD300EEED46 /* EasySwiftUI */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = EasySwiftUI;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		CEB6F2BC2F2A5BD300EEED46 /* Frameworks */ = {
@@ -32,7 +87,7 @@
 		CEB6F2B62F2A5BD300EEED46 = {
 			isa = PBXGroup;
 			children = (
-				CEB6F2C12F2A5BD300EEED46 /* EasySwiftUI */,
+				CEB6F3602F2B75E000EEED46 /* EasySwiftUI */,
 				CEB6F2C02F2A5BD300EEED46 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +98,171 @@
 				CEB6F2BF2F2A5BD300EEED46 /* EasySwiftUI.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		CEB6F3372F2B75E000EEED46 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3332F2B75E000EEED46 /* AlbumCardView.swift */,
+				CEB6F3342F2B75E000EEED46 /* AlbumPhotoListView.swift */,
+				CEB6F3352F2B75E000EEED46 /* PhotoAccessView.swift */,
+				CEB6F3362F2B75E000EEED46 /* PhotoGridView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CEB6F3392F2B75E000EEED46 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3382F2B75E000EEED46 /* LocalAlbum.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CEB6F33B2F2B75E000EEED46 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F33A2F2B75E000EEED46 /* LocalAlbumService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CEB6F33D2F2B75E000EEED46 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F33C2F2B75E000EEED46 /* LocalAlbumView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CEB6F33E2F2B75E000EEED46 /* LocalAlbum */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3392F2B75E000EEED46 /* Models */,
+				CEB6F33B2F2B75E000EEED46 /* Services */,
+				CEB6F33D2F2B75E000EEED46 /* Views */,
+			);
+			path = LocalAlbum;
+			sourceTree = "<group>";
+		};
+		CEB6F3402F2B75E000EEED46 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F33F2F2B75E000EEED46 /* PhotoDetail.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CEB6F3422F2B75E000EEED46 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3412F2B75E000EEED46 /* PhotoDetailViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		CEB6F3482F2B75E000EEED46 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3432F2B75E000EEED46 /* PhotoDetailNavBar.swift */,
+				CEB6F3442F2B75E000EEED46 /* PhotoDetailView.swift */,
+				CEB6F3452F2B75E000EEED46 /* PhotoToolbar.swift */,
+				CEB6F3462F2B75E000EEED46 /* ThumbnailScrubber.swift */,
+				CEB6F3472F2B75E000EEED46 /* ZoomableImageView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CEB6F3492F2B75E000EEED46 /* PhotoDetail */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3402F2B75E000EEED46 /* Models */,
+				CEB6F3422F2B75E000EEED46 /* ViewModels */,
+				CEB6F3482F2B75E000EEED46 /* Views */,
+			);
+			path = PhotoDetail;
+			sourceTree = "<group>";
+		};
+		CEB6F34F2F2B75E000EEED46 /* PhotoLibrary */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F34A2F2B75E000EEED46 /* MainTabView.swift */,
+				CEB6F34B2F2B75E000EEED46 /* PhotoLibraryContentView.swift */,
+				CEB6F34C2F2B75E000EEED46 /* PhotoLibraryService.swift */,
+				CEB6F34D2F2B75E000EEED46 /* PhotoThumbnailView.swift */,
+				CEB6F34E2F2B75E000EEED46 /* SearchView.swift */,
+			);
+			path = PhotoLibrary;
+			sourceTree = "<group>";
+		};
+		CEB6F3522F2B75E000EEED46 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3502F2B75E000EEED46 /* PhotoTag.swift */,
+				CEB6F3512F2B75E000EEED46 /* RecognitionCategory.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CEB6F3542F2B75E000EEED46 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3532F2B75E000EEED46 /* PhotoRecognitionService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CEB6F3572F2B75E000EEED46 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3552F2B75E000EEED46 /* CategoryAlbumViewModel.swift */,
+				CEB6F3562F2B75E000EEED46 /* ThingsAlbumViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		CEB6F35A2F2B75E000EEED46 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3582F2B75E000EEED46 /* SmartAlbumCategoryPicker.swift */,
+				CEB6F3592F2B75E000EEED46 /* SmartAlbumView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CEB6F35B2F2B75E000EEED46 /* SmartAlbum */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3522F2B75E000EEED46 /* Models */,
+				CEB6F3542F2B75E000EEED46 /* Services */,
+				CEB6F3572F2B75E000EEED46 /* ViewModels */,
+				CEB6F35A2F2B75E000EEED46 /* Views */,
+			);
+			path = SmartAlbum;
+			sourceTree = "<group>";
+		};
+		CEB6F35C2F2B75E000EEED46 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F33E2F2B75E000EEED46 /* LocalAlbum */,
+				CEB6F3492F2B75E000EEED46 /* PhotoDetail */,
+				CEB6F34F2F2B75E000EEED46 /* PhotoLibrary */,
+				CEB6F35B2F2B75E000EEED46 /* SmartAlbum */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		CEB6F3602F2B75E000EEED46 /* EasySwiftUI */ = {
+			isa = PBXGroup;
+			children = (
+				CEB6F3372F2B75E000EEED46 /* Components */,
+				CEB6F35C2F2B75E000EEED46 /* Features */,
+				CEB6F35D2F2B75E000EEED46 /* Assets.xcassets */,
+				CEB6F35E2F2B75E000EEED46 /* ContentView.swift */,
+				CEB6F35F2F2B75E000EEED46 /* EasySwiftUIApp.swift */,
+				CEB6F37E2F2B75EB00EEED46 /* Localizable.xcstrings */,
+			);
+			path = EasySwiftUI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +279,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				CEB6F2C12F2A5BD300EEED46 /* EasySwiftUI */,
 			);
 			name = EasySwiftUI;
 			packageProductDependencies = (
@@ -109,6 +326,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CEB6F37F2F2B75EB00EEED46 /* Localizable.xcstrings in Resources */,
+				CEB6F37D2F2B75E000EEED46 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +338,34 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CEB6F3612F2B75E000EEED46 /* AlbumCardView.swift in Sources */,
+				CEB6F3622F2B75E000EEED46 /* AlbumPhotoListView.swift in Sources */,
+				CEB6F3632F2B75E000EEED46 /* PhotoAccessView.swift in Sources */,
+				CEB6F3642F2B75E000EEED46 /* PhotoGridView.swift in Sources */,
+				CEB6F3652F2B75E000EEED46 /* LocalAlbum.swift in Sources */,
+				CEB6F3662F2B75E000EEED46 /* LocalAlbumService.swift in Sources */,
+				CEB6F3672F2B75E000EEED46 /* LocalAlbumView.swift in Sources */,
+				CEB6F3682F2B75E000EEED46 /* PhotoDetail.swift in Sources */,
+				CEB6F3692F2B75E000EEED46 /* PhotoDetailViewModel.swift in Sources */,
+				CEB6F36A2F2B75E000EEED46 /* PhotoDetailNavBar.swift in Sources */,
+				CEB6F36B2F2B75E000EEED46 /* PhotoDetailView.swift in Sources */,
+				CEB6F36C2F2B75E000EEED46 /* PhotoToolbar.swift in Sources */,
+				CEB6F36D2F2B75E000EEED46 /* ThumbnailScrubber.swift in Sources */,
+				CEB6F36E2F2B75E000EEED46 /* ZoomableImageView.swift in Sources */,
+				CEB6F36F2F2B75E000EEED46 /* MainTabView.swift in Sources */,
+				CEB6F3702F2B75E000EEED46 /* PhotoLibraryContentView.swift in Sources */,
+				CEB6F3712F2B75E000EEED46 /* PhotoLibraryService.swift in Sources */,
+				CEB6F3722F2B75E000EEED46 /* PhotoThumbnailView.swift in Sources */,
+				CEB6F3732F2B75E000EEED46 /* SearchView.swift in Sources */,
+				CEB6F3742F2B75E000EEED46 /* PhotoTag.swift in Sources */,
+				CEB6F3752F2B75E000EEED46 /* RecognitionCategory.swift in Sources */,
+				CEB6F3762F2B75E000EEED46 /* PhotoRecognitionService.swift in Sources */,
+				CEB6F3772F2B75E000EEED46 /* CategoryAlbumViewModel.swift in Sources */,
+				CEB6F3782F2B75E000EEED46 /* ThingsAlbumViewModel.swift in Sources */,
+				CEB6F3792F2B75E000EEED46 /* SmartAlbumCategoryPicker.swift in Sources */,
+				CEB6F37A2F2B75E000EEED46 /* SmartAlbumView.swift in Sources */,
+				CEB6F37B2F2B75E000EEED46 /* ContentView.swift in Sources */,
+				CEB6F37C2F2B75E000EEED46 /* EasySwiftUIApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,6 +430,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -238,6 +486,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -265,10 +514,10 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zanderwang.EasySwiftUI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -282,7 +531,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.2;
+				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Debug;
 		};
@@ -310,10 +559,10 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zanderwang.EasySwiftUI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -327,7 +576,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.2;
+				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
 			name = Release;
 		};

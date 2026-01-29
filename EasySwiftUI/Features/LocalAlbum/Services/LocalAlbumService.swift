@@ -85,20 +85,25 @@ final class LocalAlbumService {
     
     /// Load a thumbnail image for a specific asset
     func loadThumbnail(for asset: PHAsset) async -> UIImage? {
-        await withCheckedContinuation { continuation in
-            let options = PHImageRequestOptions()
-            options.deliveryMode = .highQualityFormat
-            options.resizeMode = .exact
-            options.isNetworkAccessAllowed = true
-            
-            let targetSize = CGSize(width: 400, height: 400)
-            
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .highQualityFormat
+        options.resizeMode = .exact
+        options.isNetworkAccessAllowed = true
+        options.isSynchronous = false
+        
+        let targetSize = CGSize(width: 400, height: 400)
+        
+        return await withCheckedContinuation { continuation in
+            var hasResumed = false
             imageManager.requestImage(
                 for: asset,
                 targetSize: targetSize,
                 contentMode: .aspectFill,
                 options: options
-            ) { image, _ in
+            ) { image, info in
+                let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
+                guard !hasResumed, !isDegraded else { return }
+                hasResumed = true
                 continuation.resume(returning: image)
             }
         }

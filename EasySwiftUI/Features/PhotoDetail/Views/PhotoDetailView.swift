@@ -17,7 +17,6 @@ struct PhotoDetailView: View {
     @Environment(\.dismiss) private var dismiss
     
     @State private var viewModel: PhotoDetailViewModel
-    @State private var showDeleteConfirmation = false
     @State private var showShareSheet = false
     @State private var showInfoSheet = false
     
@@ -42,8 +41,7 @@ struct PhotoDetailView: View {
                             formattedDate: viewModel.formattedDate,
                             formattedTime: viewModel.formattedTime,
                             containsPeople: viewModel.currentPhoto?.containsPeople ?? false,
-                            onBack: { dismiss() },
-                            onMore: { showMoreOptions() }
+                            onBack: { dismiss() }
                         )
                         .padding(.top, 8)
                         .transition(.opacity.combined(with: .move(edge: .top)))
@@ -91,8 +89,14 @@ struct PhotoDetailView: View {
                                 onShare: { showShareSheet = true },
                                 onFavorite: { Task { await viewModel.toggleFavorite() } },
                                 onInfo: { showInfoSheet = true },
-                                onEdit: { showEditOptions() },
-                                onDelete: { showDeleteConfirmation = true }
+                                onDelete: {
+                                    Task {
+                                        let shouldDismiss = await viewModel.deletePhoto()
+                                        if shouldDismiss {
+                                            dismiss()
+                                        }
+                                    }
+                                }
                             )
                         }
                         .padding(.bottom, 20)
@@ -104,35 +108,10 @@ struct PhotoDetailView: View {
         }
         .navigationBarHidden(true)
         .statusBarHidden(!viewModel.showControls)
-        .confirmationDialog(
-            "Delete Photo",
-            isPresented: $showDeleteConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button("Delete", role: .destructive) {
-                Task {
-                    let deleted = await viewModel.deletePhoto()
-                    if deleted && viewModel.photos.isEmpty {
-                        dismiss()
-                    }
-                }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("This photo will be deleted. This action cannot be undone.")
-        }
         .sheet(isPresented: $showInfoSheet) {
             PhotoInfoSheet(photo: viewModel.currentPhoto)
                 .presentationDetents([.medium, .large])
         }
-    }
-    
-    private func showMoreOptions() {
-        // TODO: Implement more options menu
-    }
-    
-    private func showEditOptions() {
-        // TODO: Implement edit options
     }
 }
 

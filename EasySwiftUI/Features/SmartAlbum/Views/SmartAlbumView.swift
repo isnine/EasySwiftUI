@@ -6,103 +6,436 @@
 //
 
 import Photos
+import SwiftData
 import SwiftUI
+import UIKit
 
-/// Main view displaying smart albums in a 2-column grid layout
+/// Main view displaying smart albums with scanning capability
 struct SmartAlbumView: View {
     @Binding var selectedCategory: SmartAlbumCategory
-    @State private var albums: [SmartAlbum] = SmartAlbum.mockAlbums
-    @State private var coverImages: [UUID: UIImage] = [:]
-    @State private var isLoading = false
+    @Environment(\.modelContext) private var modelContext
+    
+    @State private var recognitionService = PhotoRecognitionService()
+    @State private var thingsViewModel = ThingsAlbumViewModel()
+    @State private var categoryViewModel = CategoryAlbumViewModel()
+    @State private var hasScannedBefore = false
+    @State private var showScanPrompt = true
     
     private let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
     ]
     
-    private let imageManager = PHCachingImageManager()
-    
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(filteredAlbums) { album in
-                        SmartAlbumCard(
-                            album: album,
-                            coverImage: coverImages[album.id]
-                        )
-                    }
+            Group {
+                if showScanPrompt && recognitionService.pendingCount > 0 && !hasScannedBefore {
+                    scanPromptView
+                } else {
+                    albumGridView
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .scrollTargetLayout()
             }
-
             .navigationTitle("智能")
             .background(Color(.systemGroupedBackground))
             .task {
-                await loadCoverImages()
+                await checkScanStatus()
+            }
+            .onChange(of: selectedCategory) { _, _ in
+                reloadAlbums()
+            }
+            .onAppear {
+                setupRefreshCallback()
             }
         }
     }
     
-    // MARK: - Computed Properties
+    // MARK: - Setup
     
-    /// Filter albums based on selected category
-    private var filteredAlbums: [SmartAlbum] {
-        // For now, return all albums
-        // TODO: Implement actual filtering based on category
-        albums
+    private func setupRefreshCallback() {
+        recognitionService.onRefreshNeeded = { [self] in
+            reloadAlbums()
+        }
+    }
+    
+    // MARK: - Scan Prompt View
+    
+    private var scanPromptView: some View {
+        VStack(spacing: 24) {
+            Spacer()
+            
+            Image(systemName: "sparkles.rectangle.stack")
+                .font(.system(size: 64))
+                .foregroundStyle(.teal)
+            
+            VStack(spacing: 8) {
+                Text("智能识别")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                
+                Text("扫描您的照片库以自动分类")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                
+                if recognitionService.pendingCount > 0 {
+                    Text("\(recognitionService.pendingCount) 张照片待扫描")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            
+            Button {
+                Task {
+                    await startScanning()
+                }
+            } label: {
+                Text("开始扫描")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(width: 200, height: 50)
+                    .background(.teal)
+                    .clipShape(Capsule())
+            }
+            
+            Spacer()
+        }
+        .padding()
+    }
+    
+    // MARK: - Album Grid View
+    
+    private var albumGridView: some View {
+        ScrollView {
+            // Scanning progress banner (shown during scanning)
+            if recognitionService.isScanning {
+                scanningProgressBanner
+            }
+            // Rescan banner if there are pending photos (not scanning)
+            else if recognitionService.pendingCount > 0 {
+                rescanBanner
+            }
+            
+            LazyVGrid(columns: columns, spacing: 12) {
+                switch selectedCategory {
+                case .category:
+                    categoryAlbumsContent
+                case .things:
+                    thingsAlbumsContent
+                case .types:
+                    // TODO: Implement types
+                    emptyPlaceholder
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .scrollTargetLayout()
+        }
+    }
+    
+    // MARK: - Scanning Progress Banner
+    
+    private var scanningProgressBanner: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Image(systemName: "sparkles")
+                    .foregroundStyle(.teal)
+                    .symbolEffect(.pulse, options: .repeating)
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("正在识别照片...")
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                    
+                    Text("\(recognitionService.processedCount) / \(recognitionService.totalCount)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                }
+                
+                Spacer()
+                
+                Text("\(Int(recognitionService.progress * 100))%")
+                    .font(.subheadline)
+                    .fontWeight(.medium)
+                    .foregroundStyle(.teal)
+                    .monospacedDigit()
+                
+                Button("取消") {
+                    recognitionService.cancelRecognition()
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            }
+            
+            ProgressView(value: recognitionService.progress)
+                .progressViewStyle(.linear)
+                .tint(.teal)
+        }
+        .padding()
+        .background(Color(.secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+    
+    // MARK: - Category Albums Content
+    
+    @ViewBuilder
+    private var categoryAlbumsContent: some View {
+        if categoryViewModel.albums.isEmpty {
+            emptyPlaceholder
+        } else {
+            ForEach(categoryViewModel.albums) { album in
+                NavigationLink(destination: AlbumPhotoListView(
+                    title: album.displayName,
+                    photoIds: album.photoIds
+                )) {
+                    SmartAlbumCardView(
+                        title: album.displayName,
+                        subtitle: "\(album.photoCount) 张照片",
+                        icon: album.icon,
+                        coverPhotoId: album.coverPhotoId
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+    
+    // MARK: - Things Albums Content
+    
+    @ViewBuilder
+    private var thingsAlbumsContent: some View {
+        if thingsViewModel.albums.isEmpty {
+            emptyPlaceholder
+        } else {
+            ForEach(thingsViewModel.albums) { album in
+                NavigationLink(destination: AlbumPhotoListView(
+                    title: album.tagName,
+                    photoIds: album.photoIds
+                )) {
+                    SmartAlbumCardView(
+                        title: album.tagName,
+                        subtitle: "\(album.photoCount) 张照片",
+                        icon: nil,
+                        coverPhotoId: album.coverPhotoId
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+    
+    // MARK: - Empty Placeholder
+    
+    private var emptyPlaceholder: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "photo.on.rectangle.angled")
+                .font(.system(size: 48))
+                .foregroundStyle(.secondary)
+            
+            Text("暂无相册")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            if !hasScannedBefore {
+                Text("点击「开始扫描」识别照片")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 100)
+    }
+    
+    // MARK: - Rescan Banner
+    
+    private var rescanBanner: some View {
+        HStack {
+            Image(systemName: "arrow.triangle.2.circlepath")
+                .foregroundStyle(.teal)
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text("发现新照片")
+                    .font(.subheadline)
+                    .fontWeight(.medium)
+                
+                Text("\(recognitionService.pendingCount) 张照片待扫描")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            
+            Spacer()
+            
+            Button("扫描") {
+                Task {
+                    await startScanning()
+                }
+            }
+            .font(.subheadline)
+            .fontWeight(.medium)
+            .foregroundStyle(.teal)
+        }
+        .padding()
+        .background(Color(.secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
     }
     
     // MARK: - Private Methods
     
-    /// Load cover images from photo library for each album
-    private func loadCoverImages() async {
-        // Check authorization
-        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
-        guard status == .authorized || status == .limited else {
-            return
+    private func checkScanStatus() async {
+        let pendingCount = await recognitionService.checkPendingPhotos(modelContext: modelContext)
+        
+        // Check if we have any recognized photos
+        let descriptor = FetchDescriptor<PhotoTag>()
+        do {
+            let count = try modelContext.fetchCount(descriptor)
+            hasScannedBefore = count > 0
+            showScanPrompt = pendingCount > 0 && !hasScannedBefore
+        } catch {
+            print("Failed to check scan status: \(error)")
         }
         
-        // Fetch photos from library
-        let options = PHFetchOptions()
-        options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        options.fetchLimit = albums.count
-        
-        let fetchResult = PHAsset.fetchAssets(with: .image, options: options)
-        
-        // Load thumbnails for each album
-        for (index, album) in albums.enumerated() {
-            guard index < fetchResult.count else { break }
-            
-            let asset = fetchResult.object(at: index)
-            if let image = await loadThumbnail(for: asset) {
-                await MainActor.run {
-                    coverImages[album.id] = image
-                }
-            }
+        // Load albums if we have data
+        if hasScannedBefore {
+            reloadAlbums()
         }
     }
     
-    /// Load a thumbnail image for a specific asset
-    private func loadThumbnail(for asset: PHAsset) async -> UIImage? {
-        await withCheckedContinuation { continuation in
-            let options = PHImageRequestOptions()
-            options.deliveryMode = .highQualityFormat
-            options.resizeMode = .exact
-            options.isNetworkAccessAllowed = true
-            
-            let targetSize = CGSize(width: 400, height: 400)
-            
-            imageManager.requestImage(
+    private func startScanning() async {
+        await recognitionService.startRecognition(modelContext: modelContext)
+        hasScannedBefore = true
+        showScanPrompt = false
+        reloadAlbums()
+    }
+    
+    private func reloadAlbums() {
+        switch selectedCategory {
+        case .category:
+            categoryViewModel.loadAlbums(modelContext: modelContext)
+        case .things:
+            thingsViewModel.loadAlbums(modelContext: modelContext)
+        case .types:
+            break  // TODO: Implement
+        }
+    }
+}
+
+// MARK: - Smart Album Card View
+
+/// A card view for displaying smart albums with on-demand cover image loading
+private struct SmartAlbumCardView: View {
+    let title: String
+    let subtitle: String
+    let icon: String?
+    let coverPhotoId: String?
+    
+    @State private var coverImage: UIImage?
+    
+    private static let imageManager = PHCachingImageManager()
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .bottomLeading) {
+                // Cover image
+                coverImageView
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                
+                // Bottom gradient overlay
+                LinearGradient(
+                    colors: [.clear, .black.opacity(0.6)],
+                    startPoint: .center,
+                    endPoint: .bottom
+                )
+                
+                // Title and count labels
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 4) {
+                        if let icon = icon {
+                            Image(systemName: icon)
+                                .font(.caption)
+                        }
+                        Text(title)
+                            .font(.headline)
+                    }
+                    .foregroundStyle(.white)
+                    
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                .padding(12)
+            }
+            .clipped()
+        }
+        .aspectRatio(1, contentMode: .fill)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .task {
+            await loadCoverImage()
+        }
+    }
+    
+    @ViewBuilder
+    private var coverImageView: some View {
+        if let image = coverImage {
+            Image(uiImage: image)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+        } else {
+            Rectangle()
+                .fill(
+                    LinearGradient(
+                        colors: [.gray.opacity(0.3), .gray.opacity(0.5)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .overlay {
+                    Image(systemName: "photo.on.rectangle")
+                        .font(.largeTitle)
+                        .foregroundStyle(.secondary)
+                }
+        }
+    }
+    
+    // MARK: - Private Methods
+    
+    private func loadCoverImage() async {
+        guard let photoId = coverPhotoId, coverImage == nil else { return }
+        
+        let fetchResult = PHAsset.fetchAssets(
+            withLocalIdentifiers: [photoId],
+            options: nil
+        )
+        
+        guard let asset = fetchResult.firstObject else { return }
+        
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .opportunistic
+        options.resizeMode = .fast
+        options.isNetworkAccessAllowed = true
+        options.isSynchronous = false
+        
+        let targetSize = CGSize(width: 400, height: 400)
+        
+        let image: UIImage? = await withCheckedContinuation { continuation in
+            var hasResumed = false
+            Self.imageManager.requestImage(
                 for: asset,
                 targetSize: targetSize,
                 contentMode: .aspectFill,
                 options: options
-            ) { image, _ in
+            ) { image, info in
+                let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
+                guard !hasResumed, !isDegraded else { return }
+                hasResumed = true
                 continuation.resume(returning: image)
             }
+        }
+        
+        await MainActor.run {
+            self.coverImage = image
         }
     }
 }
@@ -110,4 +443,5 @@ struct SmartAlbumView: View {
 #Preview {
     @Previewable @State var category: SmartAlbumCategory = .category
     SmartAlbumView(selectedCategory: $category)
+        .modelContainer(for: PhotoTag.self, inMemory: true)
 }

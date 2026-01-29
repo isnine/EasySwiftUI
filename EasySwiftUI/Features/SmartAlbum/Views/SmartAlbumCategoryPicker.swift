@@ -11,7 +11,6 @@ import SwiftUI
 enum SmartAlbumCategory: String, CaseIterable, Identifiable {
     case category = "类别"
     case things = "事物"
-    case places = "地点"
     case types = "类型"
     
     var id: String { rawValue }
@@ -24,8 +23,9 @@ struct SmartAlbumCategoryPicker: View {
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
     
     var body: some View {
-        HStack(spacing: placement == .inline ? 16 : 24) {
+        HStack {
             ForEach(SmartAlbumCategory.allCases) { category in
+                Spacer()
                 CategoryTab(
                     title: category.rawValue,
                     isSelected: selectedCategory == category,
@@ -36,13 +36,9 @@ struct SmartAlbumCategoryPicker: View {
                     }
                 }
             }
-            
-            if placement == .expanded {
-                Spacer()
-            }
+            Spacer()
         }
-        .padding(.horizontal, placement == .inline ? 8 : 16)
-        .frame(maxWidth: .infinity, alignment: placement == .inline ? .center : .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 }
 

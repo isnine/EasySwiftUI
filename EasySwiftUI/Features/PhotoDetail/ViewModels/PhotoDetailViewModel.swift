@@ -109,14 +109,19 @@ final class PhotoDetailViewModel {
         options.deliveryMode = .opportunistic
         options.resizeMode = .fast
         options.isNetworkAccessAllowed = true
+        options.isSynchronous = false
         
         return await withCheckedContinuation { continuation in
+            var hasResumed = false
             imageManager.requestImage(
                 for: photo.asset,
                 targetSize: size,
                 contentMode: .aspectFill,
                 options: options
-            ) { image, _ in
+            ) { image, info in
+                let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
+                guard !hasResumed, !isDegraded else { return }
+                hasResumed = true
                 continuation.resume(returning: image)
             }
         }
@@ -139,21 +144,35 @@ final class PhotoDetailViewModel {
         }
     }
     
+    /// Deletes the current photo using system confirmation dialog.
+    /// - Returns: `true` if view should dismiss (no photos left), `false` otherwise
     func deletePhoto() async -> Bool {
         guard let photo = currentPhoto else { return false }
         
         do {
+            // System will show confirmation dialog automatically
             try await PHPhotoLibrary.shared().performChanges {
                 PHAssetChangeRequest.deleteAssets([photo.asset] as NSArray)
             }
             
-            // Remove from local array and adjust index
-            photos.remove(at: currentIndex)
-            if currentIndex >= photos.count {
-                currentIndex = max(0, photos.count - 1)
+            // User confirmed deletion - remove from local array
+            let deletedIndex = currentIndex
+            photos.remove(at: deletedIndex)
+            
+            // If no photos left, signal view to dismiss
+            if photos.isEmpty {
+                return true
             }
-            return true
+            
+            // Move to next photo, or stay at last if we deleted the last one
+            if deletedIndex >= photos.count {
+                currentIndex = photos.count - 1
+            }
+            // Otherwise currentIndex now points to the next photo automatically
+            
+            return false
         } catch {
+            // User cancelled or deletion failed - stay on current photo
             print("Failed to delete photo: \(error)")
             return false
         }

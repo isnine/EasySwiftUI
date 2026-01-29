@@ -13,7 +13,6 @@ struct PhotoDetailNavBar: View {
     let formattedTime: String
     let containsPeople: Bool
     var onBack: () -> Void
-    var onMore: () -> Void
     
     var body: some View {
         HStack {
@@ -51,15 +50,9 @@ struct PhotoDetailNavBar: View {
             
             Spacer()
             
-            // More button
-            Button(action: onMore) {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(.primary)
-            }
-            .buttonStyle(.plain)
-            .frame(width: 44, height: 44)
-            .glassEffect(.regular.interactive(), in: .circle)
+            // Spacer to balance the back button
+            Color.clear
+                .frame(width: 44, height: 44)
         }
         .padding(.horizontal, 16)
     }
@@ -74,8 +67,7 @@ struct PhotoDetailNavBar: View {
                 formattedDate: "2025年12月24日",
                 formattedTime: "18:34",
                 containsPeople: true,
-                onBack: {},
-                onMore: {}
+                onBack: {}
             )
             Spacer()
         }

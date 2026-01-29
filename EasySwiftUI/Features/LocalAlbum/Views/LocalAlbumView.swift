@@ -77,11 +77,17 @@ struct LocalAlbumView: View {
             } else {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(albumService.albums) { album in
-                        AlbumCardView(
+                        NavigationLink(destination: AlbumPhotoListView(
                             title: album.title,
-                            subtitle: "\(album.photoCount) 张照片",
-                            coverImage: albumService.coverImages[album.id]
-                        )
+                            assetCollection: album.assetCollection
+                        )) {
+                            AlbumCardView(
+                                title: album.title,
+                                subtitle: "\(album.photoCount) 张照片",
+                                coverImage: albumService.coverImages[album.id]
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 16)

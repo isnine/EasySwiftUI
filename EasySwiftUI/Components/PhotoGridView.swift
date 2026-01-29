@@ -5,14 +5,19 @@
 //  Created by Zander Wang on 2026/1/28.
 //
 
+import Photos
 import SwiftUI
 
 /// A responsive grid view for displaying photo thumbnails
+/// This is a reusable component for both PhotoLibrary tab and Album detail pages
 struct PhotoGridView: View {
     let photoItems: [PhotoItem]
     var photoService: PhotoLibraryService
     var isSelectionMode: Bool = false
     @Binding var selectedItems: Set<String>
+    
+    /// Optional callback when selection changes
+    var onSelectionChange: ((Set<String>) -> Void)?
     
     @State private var selectedPhotoIndex: Int?
     
@@ -68,6 +73,7 @@ struct PhotoGridView: View {
         } else {
             selectedItems.insert(id)
         }
+        onSelectionChange?(selectedItems)
     }
 }
 

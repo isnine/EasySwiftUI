@@ -13,7 +13,6 @@ struct PhotoToolbar: View {
     var onShare: () -> Void
     var onFavorite: () -> Void
     var onInfo: () -> Void
-    var onEdit: () -> Void
     var onDelete: () -> Void
     
     var body: some View {
@@ -39,8 +38,6 @@ struct PhotoToolbar: View {
                 .foregroundStyle(isFavorite ? .red : .primary)
                 
                 ToolbarButton(icon: "info.circle", action: onInfo)
-                
-                ToolbarButton(icon: "slider.horizontal.3", action: onEdit)
             }
             .glassEffect(.regular.interactive(), in: .capsule)
             
@@ -86,7 +83,6 @@ private struct ToolbarButton: View {
                 onShare: {},
                 onFavorite: {},
                 onInfo: {},
-                onEdit: {},
                 onDelete: {}
             )
         }
