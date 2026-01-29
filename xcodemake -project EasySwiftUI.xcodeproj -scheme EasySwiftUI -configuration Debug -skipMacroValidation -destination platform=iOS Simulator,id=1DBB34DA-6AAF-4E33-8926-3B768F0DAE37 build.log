@@ -1,0 +1,369 @@
+Command line invocation:
+    /Applications/Xcode-26.0.0.app/Contents/Developer/usr/bin/xcodebuild -project EasySwiftUI.xcodeproj -scheme EasySwiftUI -configuration Debug -skipMacroValidation -destination "platform=iOS Simulator,id=1DBB34DA-6AAF-4E33-8926-3B768F0DAE37" build
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'EasySwiftUI' in project 'EasySwiftUI' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.0.0.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode-26.0.0.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 1dad0a2d892a733460e72a325e0e8a90
+Build description path: /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/XCBuildData/1dad0a2d892a733460e72a325e0e8a90.xcbuilddata
+ClangStatCache /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk /Users/zander/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.0-23A339-9d52fe6302cc506857460ac079307462.sdkstatcache
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -o /Users/zander/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.0-23A339-9d52fe6302cc506857460ac079307462.sdkstatcache
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI-eb8e5fa747a591a3ec5b6af29025b241-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI-eb8e5fa747a591a3ec5b6af29025b241-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator
+    cd /Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj
+    builtin-create-build-directory /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-project-headers.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-project-headers.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/empty-EasySwiftUI.plist (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/empty-EasySwiftUI.plist
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-own-target-headers.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-generated-files.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-generated-files.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_const_extract_protocols.json (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-OutputFileMap.json (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftConstValuesFileList (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyStaticMetadataFileList (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.LinkFileList (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.LinkFileList
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyMetadataFileList (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-target-headers.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-non-framework-target-headers.hmap (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibPath-normal-arm64.txt (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibInstallName-normal-arm64.txt (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /bin/mkdir -p /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app
+
+WriteAuxiliaryFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/Entitlements-Simulated.plist (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    write-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/Entitlements-Simulated.plist
+
+ProcessProductPackaging "" /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "JW2LR94V6G.com.zanderwang.EasySwiftUI";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent.der (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /usr/bin/derq query -f xml -i /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent.der --raw
+
+Ld /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/__preview.dylib normal (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.2-simulator -dynamiclib -isysroot /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -O0 -L/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -install_name @rpath/EasySwiftUI.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/__preview.dylib
+
+GenerateAssetSymbols /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/usr/bin/actool /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets --compile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_dependencies --output-partial-info-plist /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.2 --platform iphonesimulator --bundle-identifier com.zanderwang.EasySwiftUI --generate-swift-asset-symbols /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+MkDir /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/unthinned (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /bin/mkdir -p /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/unthinned
+
+MkDir /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/thinned (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /bin/mkdir -p /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/thinned
+
+CompileAssetCatalogVariant thinned /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/usr/bin/actool /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets --compile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,4 --filter-for-device-os-version 26.2 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 26.2 --platform iphonesimulator
+/* com.apple.actool.document.warnings */
+/Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets:.: warning: The minimum deployment target is set to 26.2, but the platform only knows how to compile for iOS 26.0
+/* com.apple.actool.compilation-results */
+/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist_thinned
+
+
+SwiftDriver EasySwiftUI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-SwiftDriver -- /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name EasySwiftUI -Onone -enforce-exclusivity\=checked @/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.0-23A339-9d52fe6302cc506857460ac079307462.sdkstatcache -output-file-map /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-generated-files.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-own-target-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-project-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources-normal/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-Swift.h -working-directory /Users/zander/Work/EasySwiftUI -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ PhotoThumbnailView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoThumbnailView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoThumbnailView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/ContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/ContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ EasySwiftUIApp.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/EasySwiftUIApp.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/EasySwiftUIApp.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ EasySwiftUI (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+EmitSwiftModule normal arm64 (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ SearchView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/SearchView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/SearchView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ PhotoLibraryService.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoLibraryService.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoLibraryService.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ PhotoLibraryContentView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoLibraryContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoLibraryContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ MainTabView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/MainTabView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/MainTabView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftCompile normal arm64 Compiling\ PhotoGridView.swift /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoGridView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftCompile normal arm64 /Users/zander/Work/EasySwiftUI/EasySwiftUI/Features/PhotoLibrary/PhotoGridView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EasySwiftUIApp.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for EasySwiftUI (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriver\ Compilation\ Requirements EasySwiftUI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name EasySwiftUI -Onone -enforce-exclusivity\=checked @/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.0-23A339-9d52fe6302cc506857460ac079307462.sdkstatcache -output-file-map /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-generated-files.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-own-target-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-project-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources-normal/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-Swift.h -working-directory /Users/zander/Work/EasySwiftUI -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling MainTabView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftMergeGeneratedHeaders /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/EasySwiftUI-Swift.h /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-Swift.h (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-swiftHeaderTool -arch arm64 /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-Swift.h -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/EasySwiftUI-Swift.h
+
+Copy /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftdoc (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftdoc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.abi.json (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.abi.json /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftsourceinfo (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftsourceinfo /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SearchView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoThumbnailView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoLibraryService.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoLibraryContentView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriverJobDiscovery normal arm64 Compiling PhotoGridView.swift (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+SwiftDriver\ Compilation EasySwiftUI normal arm64 com.apple.xcode.tools.swift.compiler (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-Swift-Compilation -- /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name EasySwiftUI -Onone -enforce-exclusivity\=checked @/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.0-23A339-9d52fe6302cc506857460ac079307462.sdkstatcache -output-file-map /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/zander/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_const_extract_protocols.json -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-generated-files.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-own-target-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-all-target-headers.hmap -Xcc -iquote -Xcc /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-project-headers.hmap -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources-normal/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources/arm64 -Xcc -I/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-Swift.h -working-directory /Users/zander/Work/EasySwiftUI -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib normal (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.2-simulator -dynamiclib -isysroot /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -O0 -L/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -filelist /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.LinkFileList -install_name @rpath/EasySwiftUI.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.swiftmodule @/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-ExecutorLinkFileList-normal-arm64.txt (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    construct-stub-executor-link-file-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'EasySwiftUI' from project 'EasySwiftUI')
+
+Ld /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI normal (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.2-simulator -isysroot /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk -O0 -L/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -F/Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.app-Simulated.xcent.der /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI
+
+LinkAssetCatalog /Users/zander/Work/EasySwiftUI/EasySwiftUI/Assets.xcassets (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-linkAssetCatalog --thinned /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/thinned --thinned-dependencies /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist_unthinned --output /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app --plist-output /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist
+
+ProcessInfoPlistFile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Info.plist /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/empty-EasySwiftUI.plist (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-infoPlistUtility /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/empty-EasySwiftUI.plist -producttype com.apple.product-type.application -genpkginfo /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/assetcatalog_generated_info.plist -o /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Info.plist
+
+CopySwiftLibs /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib --scan-folder /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Frameworks --scan-folder /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/PlugIns --scan-folder /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/SystemExtensions --scan-folder /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name EasySwiftUI --sdk-root /Applications/Xcode-26.0.0.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.0.sdk --xcode-version 17A324 --platform-family iOS --deployment-target 26.2 --bundle-identifier com.zanderwang.EasySwiftUI --output /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app --target-triple arm64-apple-ios26.2-simulator --binary-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI --dependency-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI_dependency_info.dat --stringsdata-file /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftFileList --metadata-file-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyMetadataFileList --static-metadata-file-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyStaticMetadataFileList --swift-const-vals-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/Objects-normal/arm64/EasySwiftUI.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-01-29 08:43:47.491 appintentsmetadataprocessor[52321:20480584] Starting appintentsmetadataprocessor export
+2026-01-29 08:43:47.492 appintentsmetadataprocessor[52321:20480584] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /Applications/Xcode-26.0.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Info.plist --temp-dir-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/ssu --bundle-id com.zanderwang.EasySwiftUI --product-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app --extracted-metadata-path /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/Metadata.appintents --metadata-file-list /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Intermediates.noindex/EasySwiftUI.build/Debug-iphonesimulator/EasySwiftUI.build/EasySwiftUI.DependencyMetadataFileList --archive-ssu-assets
+2026-01-29 08:43:47.509 appintentsnltrainingprocessor[52322:20480586] Parsing options for appintentsnltrainingprocessor
+2026-01-29 08:43:47.509 appintentsnltrainingprocessor[52322:20480586] No AppShortcuts found - Skipping.
+
+CodeSign /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/EasySwiftUI.debug.dylib
+
+CodeSign /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/__preview.dylib (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app/__preview.dylib
+
+CodeSign /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app
+
+RegisterExecutionPolicyException /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-RegisterExecutionPolicyException /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app
+
+Validate /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    builtin-validationUtility /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app (in target 'EasySwiftUI' from project 'EasySwiftUI')
+    cd /Users/zander/Work/EasySwiftUI
+    /usr/bin/touch -c /Users/zander/Library/Developer/Xcode/DerivedData/EasySwiftUI-awbqgrbaxmsbmramoawcpaparksx/Build/Products/Debug-iphonesimulator/EasySwiftUI.app
+
+/Users/zander/Work/EasySwiftUI/EasySwiftUI.xcodeproj: warning: The iOS Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 26.2, but the range of supported deployment target versions is 12.0 to 26.0.99. (in target 'EasySwiftUI' from project 'EasySwiftUI')
+note: Disabling hardened runtime with ad-hoc codesigning. (in target 'EasySwiftUI' from project 'EasySwiftUI')
+** BUILD SUCCEEDED **
+
