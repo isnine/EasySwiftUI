@@ -137,10 +137,19 @@ EasySwiftUI/
 ├── EasySwiftUIApp.swift      # App entry point (@main)
 ├── ContentView.swift          # Root content view
 ├── Features/                  # Feature modules
-│   └── FeatureName/
-│       ├── Views/
-│       ├── ViewModels/
-│       └── Models/
+│   ├── PhotoLibrary/          # Photo library feature
+│   │   ├── MainTabView.swift           # Main tab navigation
+│   │   ├── PhotoLibraryContentView.swift
+│   │   ├── PhotoLibraryService.swift   # Photo access service
+│   │   ├── PhotoGridView.swift
+│   │   ├── PhotoThumbnailView.swift
+│   │   └── SearchView.swift
+│   └── SmartAlbum/            # Smart album feature
+│       ├── Models/
+│       │   └── SmartAlbum.swift        # Album data model
+│       └── Views/
+│           ├── SmartAlbumView.swift    # Main grid view
+│           └── SmartAlbumCard.swift    # Album card component
 ├── Components/                # Reusable UI components
 ├── Services/                  # Business logic & API
 └── Extensions/                # Swift extensions
@@ -172,3 +181,39 @@ EasySwiftUI/
 - [SwiftUI Documentation](https://developer.apple.com/documentation/swiftui)
 - [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 - [SF Symbols](https://developer.apple.com/sf-symbols/)
+
+---
+
+## Current Development Status
+
+### Smart Album Feature (智能相册)
+
+**Status**: Phase 1 Completed
+
+#### Phase 1: Album Grid Layout (Completed)
+
+Implemented a 2-column scrollable grid displaying smart albums with:
+- Square cards with 16pt corner radius
+- Cover image loaded from photo library (first photo)
+- Title label (album type) at bottom-left
+- Subtitle label (photo count) below title in smaller font
+- Bottom gradient overlay for text readability
+
+**Files Created**:
+- `Features/SmartAlbum/Models/SmartAlbum.swift` - Data model with mock data
+- `Features/SmartAlbum/Views/SmartAlbumCard.swift` - Album card component
+- `Features/SmartAlbum/Views/SmartAlbumView.swift` - Main grid view
+
+**Files Modified**:
+- `Features/PhotoLibrary/MainTabView.swift` - Integrated SmartAlbumView
+
+#### Upcoming Phases
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| Phase 2 | Category picker (类别/事物/地点/类型) | Pending |
+| Phase 3 | Liquid Glass effects | Pending |
+| Phase 4 | Album detail view | Pending |
+| Phase 5 | Real smart album data from Photos framework | Pending |
+
+See `Docs/SmartUI.md` for detailed design specifications.

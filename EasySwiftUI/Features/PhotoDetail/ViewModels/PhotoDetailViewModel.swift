@@ -1,0 +1,183 @@
+//
+//  PhotoDetailViewModel.swift
+//  EasySwiftUI
+//
+//  Created by Zander Wang on 2026/1/29.
+//
+
+import Photos
+import SwiftUI
+import UIKit
+
+/// ViewModel for managing photo detail state and actions
+@Observable
+final class PhotoDetailViewModel {
+    private(set) var currentIndex: Int
+    private(set) var photos: [PhotoDetail]
+    private(set) var fullSizeImage: UIImage?
+    private(set) var isLoading = false
+    private(set) var showControls = true
+    
+    private let imageManager = PHCachingImageManager()
+    
+    var currentPhoto: PhotoDetail? {
+        guard currentIndex >= 0 && currentIndex < photos.count else { return nil }
+        return photos[currentIndex]
+    }
+    
+    var formattedDate: String {
+        guard let date = currentPhoto?.creationDate else { return "" }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy年M月d日"
+        return formatter.string(from: date)
+    }
+    
+    var formattedTime: String {
+        guard let date = currentPhoto?.creationDate else { return "" }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: date)
+    }
+    
+    init(photos: [PhotoDetail], initialIndex: Int) {
+        self.photos = photos
+        self.currentIndex = initialIndex
+    }
+    
+    convenience init(photoItems: [PhotoItem], initialIndex: Int) {
+        let details = photoItems.map { PhotoDetail(from: $0) }
+        self.init(photos: details, initialIndex: initialIndex)
+    }
+    
+    // MARK: - Navigation
+    
+    func goToPhoto(at index: Int) {
+        guard index >= 0 && index < photos.count else { return }
+        currentIndex = index
+        fullSizeImage = nil
+    }
+    
+    func goToNextPhoto() {
+        if currentIndex < photos.count - 1 {
+            goToPhoto(at: currentIndex + 1)
+        }
+    }
+    
+    func goToPreviousPhoto() {
+        if currentIndex > 0 {
+            goToPhoto(at: currentIndex - 1)
+        }
+    }
+    
+    // MARK: - Image Loading
+    
+    func loadFullSizeImage() async {
+        guard let photo = currentPhoto else { return }
+        
+        isLoading = true
+        
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .highQualityFormat
+        options.isNetworkAccessAllowed = true
+        options.isSynchronous = false
+        
+        let targetSize = CGSize(
+            width: CGFloat(photo.pixelWidth),
+            height: CGFloat(photo.pixelHeight)
+        )
+        
+        let image = await withCheckedContinuation { continuation in
+            imageManager.requestImage(
+                for: photo.asset,
+                targetSize: targetSize,
+                contentMode: .aspectFit,
+                options: options
+            ) { image, info in
+                let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
+                if !isDegraded {
+                    continuation.resume(returning: image)
+                }
+            }
+        }
+        
+        fullSizeImage = image
+        isLoading = false
+    }
+    
+    func loadThumbnail(for photo: PhotoDetail, size: CGSize) async -> UIImage? {
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .opportunistic
+        options.resizeMode = .fast
+        options.isNetworkAccessAllowed = true
+        
+        return await withCheckedContinuation { continuation in
+            imageManager.requestImage(
+                for: photo.asset,
+                targetSize: size,
+                contentMode: .aspectFill,
+                options: options
+            ) { image, _ in
+                continuation.resume(returning: image)
+            }
+        }
+    }
+    
+    // MARK: - Actions
+    
+    func toggleFavorite() async {
+        guard let photo = currentPhoto else { return }
+        
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                let request = PHAssetChangeRequest(for: photo.asset)
+                request.isFavorite = !photo.isFavorite
+            }
+            // Refresh the photo list to reflect changes
+            await refreshCurrentPhoto()
+        } catch {
+            print("Failed to toggle favorite: \(error)")
+        }
+    }
+    
+    func deletePhoto() async -> Bool {
+        guard let photo = currentPhoto else { return false }
+        
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                PHAssetChangeRequest.deleteAssets([photo.asset] as NSArray)
+            }
+            
+            // Remove from local array and adjust index
+            photos.remove(at: currentIndex)
+            if currentIndex >= photos.count {
+                currentIndex = max(0, photos.count - 1)
+            }
+            return true
+        } catch {
+            print("Failed to delete photo: \(error)")
+            return false
+        }
+    }
+    
+    func toggleControls() {
+        withAnimation(.easeInOut(duration: 0.2)) {
+            showControls.toggle()
+        }
+    }
+    
+    // MARK: - Private
+    
+    private func refreshCurrentPhoto() async {
+        guard currentIndex < photos.count else { return }
+        
+        let options = PHFetchOptions()
+        let result = PHAsset.fetchAssets(
+            withLocalIdentifiers: [photos[currentIndex].id],
+            options: options
+        )
+        
+        if let asset = result.firstObject {
+            photos[currentIndex] = PhotoDetail(asset: asset)
+        }
+    }
+}

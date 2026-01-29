@@ -14,6 +14,8 @@ struct PhotoGridView: View {
     var isSelectionMode: Bool = false
     @Binding var selectedItems: Set<String>
     
+    @State private var selectedPhotoIndex: Int?
+    
     private let spacing: CGFloat = 2
     private let columnCount: Int = 4
     
@@ -28,7 +30,7 @@ struct PhotoGridView: View {
             
             ScrollView {
                 LazyVGrid(columns: columns, spacing: spacing) {
-                    ForEach(photoItems) { photoItem in
+                    ForEach(Array(photoItems.enumerated()), id: \.element.id) { index, photoItem in
                         PhotoThumbnailView(
                             photoItem: photoItem,
                             size: itemSize,
@@ -38,6 +40,8 @@ struct PhotoGridView: View {
                             onTap: {
                                 if isSelectionMode {
                                     toggleSelection(for: photoItem.id)
+                                } else {
+                                    selectedPhotoIndex = index
                                 }
                             }
                         )
@@ -46,6 +50,15 @@ struct PhotoGridView: View {
                 }
                 .padding(.bottom, isSelectionMode ? 80 : 0)
             }
+        }
+        .fullScreenCover(item: $selectedPhotoIndex) { index in
+            PhotoDetailView(
+                photoItems: photoItems,
+                initialIndex: index
+            )
+        }
+        .transaction { transaction in
+            transaction.disablesAnimations = true
         }
     }
     
@@ -56,6 +69,11 @@ struct PhotoGridView: View {
             selectedItems.insert(id)
         }
     }
+}
+
+// Make Int conform to Identifiable for fullScreenCover
+extension Int: @retroactive Identifiable {
+    public var id: Int { self }
 }
 
 #Preview {

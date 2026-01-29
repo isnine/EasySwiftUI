@@ -7,37 +7,54 @@
 
 import SwiftUI
 
-/// Main tab selection enum
-enum MainTab: Hashable {
-    case photos
-    case smart
-    case search
-}
-
 /// Main tab view using iOS 18+ TabView with Tab API
 struct MainTabView: View {
-    @State private var selectedTab: MainTab = .photos
     @State private var searchText: String = ""
     @State private var isSelectionMode: Bool = false
+    @State private var selectedSmartCategory: SmartAlbumCategory = .category
     
     var body: some View {
-        TabView(selection: $selectedTab) {
+        TabView() {
             // Photos tab with custom content
-            Tab("照片", systemImage: "photo.fill", value: .photos) {
+            Tab("照片", systemImage: "photo.fill") {
                 PhotoLibraryContentView(isSelectionMode: $isSelectionMode)
+//                List(0..<50, id: \.self) { index in
+//                          Text("Item \(index)")
+//                      }
             }
 
 
-            Tab("智能", systemImage: "square.stack.fill", value: .smart) {
-                Text("智能相册内容待实现")
+            Tab("智能", systemImage: "atom") {
+                SmartAlbumView(selectedCategory: $selectedSmartCategory)
+            }
+
+            Tab("本地", systemImage: "square.stack.fill") {
+                LocalAlbumView()
             }
 
             // Search tab with role
-            Tab(value: .search, role: .search) {
+            Tab(role: .search) {
                 SearchView(searchText: $searchText)
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .tabViewBottomAccessory {
+            HStack {
+                Image(systemName: "play.fill")
+                Text("Now Playing")
+                Spacer()
+                Button(action: {}) {
+                    Image(systemName: "forward.fill")
+                }
+            }
+            .padding(.horizontal)
+        }
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .searchable(text: $searchText)
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .tabViewBottomAccessory() {
+            SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
+        }
     }
 }
 
