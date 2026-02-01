@@ -11,6 +11,12 @@ Instructions for AI coding agents (Claude, Copilot, Cursor, etc.) working in Eas
 | Deployment | iOS 26.2+, macOS 26.2+, visionOS 26.2+ |
 | Bundle ID | com.zanderwang.EasySwiftUI |
 
+## MCP Target Device
+
+When using XcodeBuildMCP tools, use the following device as the default target:
+- **Device Name**: Zander iPhone 17
+- **Platform**: iOS (physical device)
+
 ## Build Commands
 
 ```bash

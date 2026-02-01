@@ -14,6 +14,10 @@ struct EasySwiftUIApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: PhotoTag.self)
+        .modelContainer(for: [
+            PhotoTag.self,
+            LocationData.self,
+            PhotoLocationIndex.self
+        ])
     }
 }

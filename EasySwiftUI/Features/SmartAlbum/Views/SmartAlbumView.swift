@@ -21,6 +21,7 @@ struct SmartAlbumView: View {
     @State private var typesViewModel = TypesAlbumViewModel()
     @State private var hasScannedBefore = false
     @State private var showScanPrompt = true
+    @State private var showSettings = false
     
     private let columns = [
         GridItem(.flexible(), spacing: 12),
@@ -35,8 +36,21 @@ struct SmartAlbumView: View {
     var body: some View {
         NavigationStack {
             contentView
-                .navigationTitle("智能")
-                .background(Color(.systemGroupedBackground))
+                .navigationTitle("Smart")
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showSettings = true
+                        } label: {
+                            Image(systemName: "gearshape")
+                        }
+                    }
+                }
+                .sheet(isPresented: $showSettings) {
+                    NavigationStack {
+                        SettingView()
+                    }
+                }
                 .task {
                     await checkScanStatus()
                 }
@@ -78,16 +92,16 @@ struct SmartAlbumView: View {
                 .foregroundStyle(.teal)
             
             VStack(spacing: 8) {
-                Text("智能识别")
+                Text("Smart Recognition")
                     .font(.title2)
                     .fontWeight(.semibold)
                 
-                Text("扫描您的照片库以自动分类")
+                Text("Scan your photo library for auto categorization")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 
                 if recognitionService.pendingCount > 0 {
-                    Text("\(recognitionService.pendingCount) 张照片待扫描")
+                    Text("\(recognitionService.pendingCount) photos pending scan")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -98,7 +112,7 @@ struct SmartAlbumView: View {
                     await startScanning()
                 }
             } label: {
-                Text("开始扫描")
+                Text("Start Scan")
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(width: 200, height: 50)
@@ -150,7 +164,7 @@ struct SmartAlbumView: View {
                     .symbolEffect(.pulse, options: .repeating)
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("正在识别照片...")
+                    Text("Recognizing photos...")
                         .font(.subheadline)
                         .fontWeight(.medium)
                     
@@ -168,7 +182,7 @@ struct SmartAlbumView: View {
                     .foregroundStyle(.teal)
                     .monospacedDigit()
                 
-                Button("取消") {
+                Button("Cancel") {
                     recognitionService.cancelRecognition()
                 }
                 .font(.subheadline)
@@ -200,7 +214,7 @@ struct SmartAlbumView: View {
                 )) {
                     SmartAlbumCardView(
                         title: album.displayName,
-                        subtitle: "\(album.photoCount) 张照片",
+                        subtitle: "\(album.photoCount) photos",
                         icon: album.icon,
                         coverPhotoId: album.coverPhotoId
                     )
@@ -224,7 +238,7 @@ struct SmartAlbumView: View {
                 )) {
                     SmartAlbumCardView(
                         title: album.tagName,
-                        subtitle: "\(album.photoCount) 张照片",
+                        subtitle: "\(album.photoCount) photos",
                         icon: nil,
                         coverPhotoId: album.coverPhotoId
                     )
@@ -252,7 +266,7 @@ struct SmartAlbumView: View {
                 )) {
                     SmartAlbumCardView(
                         title: album.name,
-                        subtitle: "\(album.photoCount) 张照片",
+                        subtitle: "\(album.photoCount) photos",
                         icon: album.icon,
                         coverPhotoId: album.coverPhotoId
                     )
@@ -270,11 +284,11 @@ struct SmartAlbumView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
             
-            Text("暂无类型相册")
+            Text("No type albums")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
-            Text("系统智能相册将在这里显示")
+            Text("System smart albums will appear here")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }
@@ -290,12 +304,12 @@ struct SmartAlbumView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
             
-            Text("暂无相册")
+            Text("No albums")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             
             if !hasScannedBefore {
-                Text("点击「开始扫描」识别照片")
+                Text("Tap \"Start Scan\" to recognize photos")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -312,18 +326,18 @@ struct SmartAlbumView: View {
                 .foregroundStyle(.teal)
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("发现新照片")
+                Text("New photos found")
                     .font(.subheadline)
                     .fontWeight(.medium)
                 
-                Text("\(recognitionService.pendingCount) 张照片待扫描")
+                Text("\(recognitionService.pendingCount) photos pending scan")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             
             Spacer()
             
-            Button("扫描") {
+            Button("Scan") {
                 Task {
                     await startScanning()
                 }
