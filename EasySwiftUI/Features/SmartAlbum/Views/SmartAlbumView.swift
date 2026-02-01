@@ -32,10 +32,13 @@ struct SmartAlbumView: View {
     ]
     
     /// Computed property to determine if scan prompt should be shown
+    /// Only show full-screen prompt when albums are empty AND never scanned before
     private var shouldShowScanPrompt: Bool {
         switch selectedCategory {
-        case .category, .things:
-            return showScanPrompt && recognitionService.pendingCount > 0 && !hasScannedBefore
+        case .category:
+            return !hasScannedBefore && categoryViewModel.albums.isEmpty && recognitionService.pendingCount > 0
+        case .things:
+            return !hasScannedBefore && thingsViewModel.albums.isEmpty && recognitionService.pendingCount > 0
         case .types:
             return false
         case .location:
@@ -44,8 +47,17 @@ struct SmartAlbumView: View {
     }
     
     /// Computed property to determine if location scan prompt should be shown
+    /// Only show full-screen prompt when albums are empty AND never scanned before
     private var shouldShowLocationScanPrompt: Bool {
-        selectedCategory == .location && !hasLocationScanned && locationService.pendingCount > 0
+        selectedCategory == .location && 
+        !hasLocationScanned && 
+        locationViewModel.albums.isEmpty && 
+        locationService.pendingCount > 0
+    }
+    
+    /// Computed property to determine if location has pending photos to process
+    private var hasLocationPendingPhotos: Bool {
+        selectedCategory == .location && hasLocationScanned && locationService.pendingCount > 0
     }
     
     var body: some View {
@@ -71,6 +83,7 @@ struct SmartAlbumView: View {
                 }
                 .onChange(of: selectedCategory) { _, newCategory in
                     Task {
+                        await printTabStatus(for: newCategory)
                         if newCategory == .location {
                             // Check location pending count when switching to location tab
                             _ = await locationService.checkPendingPhotos(modelContext: modelContext)
@@ -153,40 +166,96 @@ struct SmartAlbumView: View {
     
     // MARK: - Album Grid View
     
+    @ViewBuilder
     private var albumGridView: some View {
-        ScrollView {
-            // Scanning progress banner (shown during scanning)
-            if selectedCategory == .location {
+        // Show centered placeholder for empty states (outside ScrollView for proper centering)
+        if shouldShowEmptyPlaceholder {
+            emptyPlaceholderView
+        } else {
+            ScrollView {
+                // Scanning progress banner (shown during scanning)
+                if selectedCategory == .location {
+                    if locationService.isProcessing {
+                        locationProcessingBanner
+                    } else if locationService.pendingCount > 0 && hasLocationScanned {
+                        locationRescanBanner
+                    }
+                } else {
+                    if recognitionService.isScanning {
+                        scanningProgressBanner
+                    }
+                    // Rescan banner if there are pending photos (not scanning)
+                    else if recognitionService.pendingCount > 0 {
+                        rescanBanner
+                    }
+                }
+                
+                LazyVGrid(columns: columns, spacing: 12) {
+                    switch selectedCategory {
+                    case .category:
+                        categoryAlbumsContent
+                    case .things:
+                        thingsAlbumsContent
+                    case .types:
+                        typesAlbumsContent
+                    case .location:
+                        locationAlbumsContent
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .scrollTargetLayout()
+            }
+        }
+    }
+    
+    /// Check if we should show an empty placeholder (albums are empty and not loading)
+    private var shouldShowEmptyPlaceholder: Bool {
+        switch selectedCategory {
+        case .category:
+            return categoryViewModel.albums.isEmpty
+        case .things:
+            return thingsViewModel.albums.isEmpty
+        case .types:
+            return !typesViewModel.isLoading && typesViewModel.albums.isEmpty
+        case .location:
+            return !locationViewModel.isLoading && locationViewModel.albums.isEmpty
+        }
+    }
+    
+    /// Empty placeholder view for the current category
+    @ViewBuilder
+    private var emptyPlaceholderView: some View {
+        VStack {
+            // Show relevant banners above empty state
+            switch selectedCategory {
+            case .category, .things:
+                if recognitionService.isScanning {
+                    scanningProgressBanner
+                } else if recognitionService.pendingCount > 0 {
+                    rescanBanner
+                }
+            case .types:
+                EmptyView()
+            case .location:
                 if locationService.isProcessing {
                     locationProcessingBanner
                 } else if locationService.pendingCount > 0 && hasLocationScanned {
                     locationRescanBanner
                 }
-            } else {
-                if recognitionService.isScanning {
-                    scanningProgressBanner
-                }
-                // Rescan banner if there are pending photos (not scanning)
-                else if recognitionService.pendingCount > 0 {
-                    rescanBanner
-                }
             }
             
-            LazyVGrid(columns: columns, spacing: 12) {
-                switch selectedCategory {
-                case .category:
-                    categoryAlbumsContent
-                case .things:
-                    thingsAlbumsContent
-                case .types:
-                    typesAlbumsContent
-                case .location:
-                    locationAlbumsContent
-                }
+            // Show the appropriate empty view
+            switch selectedCategory {
+            case .category:
+                EmptyAlbumsView.category(hasScannedBefore: hasScannedBefore)
+            case .things:
+                EmptyAlbumsView.things(hasScannedBefore: hasScannedBefore)
+            case .types:
+                EmptyAlbumsView.types
+            case .location:
+                EmptyAlbumsView.location(hasLocationScanned: hasLocationScanned)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .scrollTargetLayout()
         }
     }
     
@@ -240,23 +309,19 @@ struct SmartAlbumView: View {
     
     @ViewBuilder
     private var categoryAlbumsContent: some View {
-        if categoryViewModel.albums.isEmpty {
-            emptyPlaceholder
-        } else {
-            ForEach(categoryViewModel.albums) { album in
-                NavigationLink(destination: AlbumPhotoListView(
+        ForEach(categoryViewModel.albums) { album in
+            NavigationLink(destination: AlbumPhotoListView(
+                title: album.displayName,
+                photoIds: album.photoIds
+            )) {
+                SmartAlbumCardView(
                     title: album.displayName,
-                    photoIds: album.photoIds
-                )) {
-                    SmartAlbumCardView(
-                        title: album.displayName,
-                        subtitle: "\(album.photoCount) photos",
-                        icon: album.icon,
-                        coverPhotoId: album.coverPhotoId
-                    )
-                }
-                .buttonStyle(.plain)
+                    subtitle: "\(album.photoCount) photos",
+                    icon: album.icon,
+                    coverPhotoId: album.coverPhotoId
+                )
             }
+            .buttonStyle(.plain)
         }
     }
     
@@ -264,23 +329,19 @@ struct SmartAlbumView: View {
     
     @ViewBuilder
     private var thingsAlbumsContent: some View {
-        if thingsViewModel.albums.isEmpty {
-            emptyPlaceholder
-        } else {
-            ForEach(thingsViewModel.albums) { album in
-                NavigationLink(destination: AlbumPhotoListView(
+        ForEach(thingsViewModel.albums) { album in
+            NavigationLink(destination: AlbumPhotoListView(
+                title: album.tagName,
+                photoIds: album.photoIds
+            )) {
+                SmartAlbumCardView(
                     title: album.tagName,
-                    photoIds: album.photoIds
-                )) {
-                    SmartAlbumCardView(
-                        title: album.tagName,
-                        subtitle: "\(album.photoCount) photos",
-                        icon: nil,
-                        coverPhotoId: album.coverPhotoId
-                    )
-                }
-                .buttonStyle(.plain)
+                    subtitle: "\(album.photoCount) photos",
+                    icon: nil,
+                    coverPhotoId: album.coverPhotoId
+                )
             }
+            .buttonStyle(.plain)
         }
     }
     
@@ -288,102 +349,40 @@ struct SmartAlbumView: View {
     
     @ViewBuilder
     private var typesAlbumsContent: some View {
-        if typesViewModel.isLoading {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .padding(.top, 100)
-        } else if typesViewModel.albums.isEmpty {
-            typesEmptyPlaceholder
-        } else {
-            ForEach(typesViewModel.albums) { album in
-                NavigationLink(destination: AlbumPhotoListView(
+        ForEach(typesViewModel.albums) { album in
+            NavigationLink(destination: AlbumPhotoListView(
+                title: album.name,
+                photoIds: album.photoIds
+            )) {
+                SmartAlbumCardView(
                     title: album.name,
-                    photoIds: album.photoIds
-                )) {
-                    SmartAlbumCardView(
-                        title: album.name,
-                        subtitle: "\(album.photoCount) photos",
-                        icon: album.icon,
-                        coverPhotoId: album.coverPhotoId
-                    )
-                }
-                .buttonStyle(.plain)
+                    subtitle: "\(album.photoCount) photos",
+                    icon: album.icon,
+                    coverPhotoId: album.coverPhotoId
+                )
             }
+            .buttonStyle(.plain)
         }
-    }
-    
-    // MARK: - Types Empty Placeholder
-    
-    private var typesEmptyPlaceholder: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "photo.badge.checkmark")
-                .font(.system(size: 48))
-                .foregroundStyle(.secondary)
-            
-            Text("No type albums")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            
-            Text("System smart albums will appear here")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 100)
     }
     
     // MARK: - Location Albums Content
     
     @ViewBuilder
     private var locationAlbumsContent: some View {
-        if locationViewModel.isLoading {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .padding(.top, 100)
-        } else if locationViewModel.albums.isEmpty {
-            locationEmptyPlaceholder
-        } else {
-            ForEach(locationViewModel.albums) { album in
-                NavigationLink(destination: AlbumPhotoListView(
+        ForEach(locationViewModel.albums) { album in
+            NavigationLink(destination: AlbumPhotoListView(
+                title: album.name,
+                photoIds: album.photoIds
+            )) {
+                SmartAlbumCardView(
                     title: album.name,
-                    photoIds: album.photoIds
-                )) {
-                    SmartAlbumCardView(
-                        title: album.name,
-                        subtitle: "\(album.photoCount) photos",
-                        icon: album.icon,
-                        coverPhotoId: album.coverPhotoId
-                    )
-                }
-                .buttonStyle(.plain)
+                    subtitle: "\(album.photoCount) photos",
+                    icon: album.icon,
+                    coverPhotoId: album.coverPhotoId
+                )
             }
+            .buttonStyle(.plain)
         }
-    }
-    
-    // MARK: - Location Empty Placeholder
-    
-    private var locationEmptyPlaceholder: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "mappin.slash")
-                .font(.system(size: 48))
-                .foregroundStyle(.secondary)
-            
-            Text("No location albums")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            
-            if !hasLocationScanned {
-                Text("Tap \"Start Location Scan\" to organize by location")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            } else {
-                Text("Photos with location data will appear here")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 100)
     }
     
     // MARK: - Location Scan Prompt View
@@ -481,29 +480,36 @@ struct SmartAlbumView: View {
     
     private var locationRescanBanner: some View {
         HStack {
-            Image(systemName: "mappin.circle")
+            Image(systemName: "mappin.circle.fill")
                 .foregroundStyle(.teal)
+                .font(.title3)
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("New photos with location")
+                Text("发现新照片")
                     .font(.subheadline)
                     .fontWeight(.medium)
                 
-                Text("\(locationService.pendingCount) photos pending")
+                Text("\(locationService.pendingCount) 张照片待识别")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             
             Spacer()
             
-            Button("Scan") {
+            Button {
                 Task {
                     await startLocationScanning()
                 }
+            } label: {
+                Text("继续识别")
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(.teal)
+                    .clipShape(Capsule())
             }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .foregroundStyle(.teal)
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground))
@@ -512,55 +518,40 @@ struct SmartAlbumView: View {
         .padding(.top, 8)
     }
     
-    // MARK: - Empty Placeholder
-    
-    private var emptyPlaceholder: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "photo.on.rectangle.angled")
-                .font(.system(size: 48))
-                .foregroundStyle(.secondary)
-            
-            Text("No albums")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            
-            if !hasScannedBefore {
-                Text("Tap \"Start Scan\" to recognize photos")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 100)
-    }
-    
     // MARK: - Rescan Banner
     
     private var rescanBanner: some View {
         HStack {
-            Image(systemName: "arrow.triangle.2.circlepath")
+            Image(systemName: "sparkles")
                 .foregroundStyle(.teal)
+                .font(.title3)
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("New photos found")
+                Text("发现新照片")
                     .font(.subheadline)
                     .fontWeight(.medium)
                 
-                Text("\(recognitionService.pendingCount) photos pending scan")
+                Text("\(recognitionService.pendingCount) 张照片待识别")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             
             Spacer()
             
-            Button("Scan") {
+            Button {
                 Task {
                     await startScanning()
                 }
+            } label: {
+                Text("继续识别")
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(.teal)
+                    .clipShape(Capsule())
             }
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .foregroundStyle(.teal)
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground))
@@ -585,7 +576,7 @@ struct SmartAlbumView: View {
         }
         
         // Check location scan status
-        let locationPendingCount = await locationService.checkPendingPhotos(modelContext: modelContext)
+        _ = await locationService.checkPendingPhotos(modelContext: modelContext)
         let locationDescriptor = FetchDescriptor<PhotoLocationIndex>()
         do {
             let locationCount = try modelContext.fetchCount(locationDescriptor)
@@ -594,10 +585,8 @@ struct SmartAlbumView: View {
             print("Failed to check location scan status: \(error)")
         }
         
-        // Load albums if we have data or if we're on types/location tab
-        if hasScannedBefore || selectedCategory == .types || selectedCategory == .location {
-            reloadAlbums()
-        }
+        // Always load albums to check if they're empty (needed for shouldShowScanPrompt logic)
+        reloadAlbums()
     }
     
     private func startScanning() async {
@@ -624,6 +613,64 @@ struct SmartAlbumView: View {
         case .location:
             locationViewModel.loadAlbums(modelContext: modelContext)
         }
+    }
+    
+    /// Print status when switching tabs
+    @MainActor
+    private func printTabStatus(for category: SmartAlbumCategory) async {
+        print("\n[SmartAlbum] ========== 切换到 \(category.rawValue) ==========")
+        
+        switch category {
+        case .category:
+            let descriptor = FetchDescriptor<PhotoTag>()
+            let cachedCount = (try? modelContext.fetchCount(descriptor)) ?? 0
+            let pendingCount = recognitionService.pendingCount
+            let albumCount = categoryViewModel.albums.count
+            let totalPhotos = categoryViewModel.albums.reduce(0) { $0 + $1.photoCount }
+            
+            print("[SmartAlbum] Category Tab 状态:")
+            print("  - 已缓存照片: \(cachedCount) 张")
+            print("  - 待识别照片: \(pendingCount) 张")
+            print("  - 相册数量: \(albumCount) 个")
+            print("  - 相册总照片: \(totalPhotos) 张")
+            
+        case .things:
+            let descriptor = FetchDescriptor<PhotoTag>()
+            let cachedCount = (try? modelContext.fetchCount(descriptor)) ?? 0
+            let pendingCount = recognitionService.pendingCount
+            let albumCount = thingsViewModel.albums.count
+            let totalPhotos = thingsViewModel.albums.reduce(0) { $0 + $1.photoCount }
+            
+            print("[SmartAlbum] Things Tab 状态:")
+            print("  - 已缓存照片: \(cachedCount) 张")
+            print("  - 待识别照片: \(pendingCount) 张")
+            print("  - 相册数量: \(albumCount) 个")
+            print("  - 相册总照片: \(totalPhotos) 张")
+            
+        case .types:
+            let albumCount = typesViewModel.albums.count
+            let totalPhotos = typesViewModel.albums.reduce(0) { $0 + $1.photoCount }
+            
+            print("[SmartAlbum] Types Tab 状态:")
+            print("  - 系统相册数量: \(albumCount) 个")
+            print("  - 相册总照片: \(totalPhotos) 张")
+            
+        case .location:
+            let descriptor = FetchDescriptor<PhotoLocationIndex>()
+            let cachedCount = (try? modelContext.fetchCount(descriptor)) ?? 0
+            _ = await locationService.checkPendingPhotos(modelContext: modelContext)
+            let pendingCount = locationService.pendingCount
+            let albumCount = locationViewModel.albums.count
+            let totalPhotos = locationViewModel.totalLocationCount
+            
+            print("[SmartAlbum] Location Tab 状态:")
+            print("  - 已缓存照片: \(cachedCount) 张")
+            print("  - 待识别照片: \(pendingCount) 张")
+            print("  - 城市数量: \(albumCount) 个")
+            print("  - 相册总照片: \(totalPhotos) 张")
+        }
+        
+        print("[SmartAlbum] ==========================================\n")
     }
 }
 

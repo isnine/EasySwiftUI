@@ -209,14 +209,16 @@ final class PhotoRecognitionService {
     }
     
     private func saveBatch(_ records: [PhotoTag], modelContext: ModelContext) {
+        print("[PhotoRecognitionService] 📝 Insert batch: \(records.count) PhotoTag records")
         for record in records {
             modelContext.insert(record)
         }
         
         do {
             try modelContext.save()
+            print("[PhotoRecognitionService] ✅ Save batch success: \(records.count) records")
         } catch {
-            print("Failed to save batch: \(error)")
+            print("[PhotoRecognitionService] ❌ Failed to save batch: \(error)")
         }
     }
     

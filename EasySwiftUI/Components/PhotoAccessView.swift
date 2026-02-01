@@ -58,13 +58,83 @@ struct PhotoAccessView: View {
     }
 }
 
-/// Empty state view when no albums are available
+/// Reusable empty state view for album lists
+/// Supports customizable title, icon, and description
 struct EmptyAlbumsView: View {
+    let title: String
+    let systemImage: String
+    let description: String?
+    
+    /// Default initializer with customizable parameters
+    init(
+        title: String = "No Albums",
+        systemImage: String = "photo.on.rectangle.angled",
+        description: String? = nil
+    ) {
+        self.title = title
+        self.systemImage = systemImage
+        self.description = description
+    }
+    
     var body: some View {
-        ContentUnavailableView(
-            "No Albums",
-            systemImage: "rectangle.stack.badge.plus",
-            description: Text("No albums in your photo library yet")
+        VStack(spacing: 16) {
+            Image(systemName: systemImage)
+                .font(.system(size: 48))
+                .foregroundStyle(.secondary)
+            
+            Text(title)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            
+            if let description {
+                Text(description)
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+// MARK: - Convenience Extensions for EmptyAlbumsView
+
+extension EmptyAlbumsView {
+    /// Empty state for Category albums
+    static func category(hasScannedBefore: Bool) -> EmptyAlbumsView {
+        EmptyAlbumsView(
+            title: "No albums",
+            systemImage: "photo.on.rectangle.angled",
+            description: hasScannedBefore ? nil : "Tap \"Start Scan\" to recognize photos"
+        )
+    }
+    
+    /// Empty state for Things albums
+    static func things(hasScannedBefore: Bool) -> EmptyAlbumsView {
+        EmptyAlbumsView(
+            title: "No albums",
+            systemImage: "photo.on.rectangle.angled",
+            description: hasScannedBefore ? nil : "Tap \"Start Scan\" to recognize photos"
+        )
+    }
+    
+    /// Empty state for Types albums
+    static var types: EmptyAlbumsView {
+        EmptyAlbumsView(
+            title: "No type albums",
+            systemImage: "photo.badge.checkmark",
+            description: "System smart albums will appear here"
+        )
+    }
+    
+    /// Empty state for Location albums
+    static func location(hasLocationScanned: Bool) -> EmptyAlbumsView {
+        EmptyAlbumsView(
+            title: "No location albums",
+            systemImage: "mappin.slash",
+            description: hasLocationScanned
+                ? "Photos with location data will appear here"
+                : "Tap \"Start Location Scan\" to organize by location"
         )
     }
 }
@@ -81,6 +151,18 @@ struct EmptyAlbumsView: View {
     }
 }
 
-#Preview("Empty Albums") {
+#Preview("Empty Albums - Default") {
     EmptyAlbumsView()
+}
+
+#Preview("Empty Albums - Category") {
+    EmptyAlbumsView.category(hasScannedBefore: false)
+}
+
+#Preview("Empty Albums - Types") {
+    EmptyAlbumsView.types
+}
+
+#Preview("Empty Albums - Location") {
+    EmptyAlbumsView.location(hasLocationScanned: true)
 }

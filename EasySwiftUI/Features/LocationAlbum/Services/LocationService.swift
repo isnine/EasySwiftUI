@@ -76,23 +76,82 @@ final class LocationService {
         processedCount = 0
         skippedCount = 0
         geocodeCallCount = 0
-        intervalTime = 0.5
+        intervalTime = 0.5  // Match Easy project's initial interval
         
         // Step 1: Collect all photos with location data
+        print("[LocationService] 开始处理位置信息...")
         let photosToProcess = await collectPhotosWithLocation(modelContext: modelContext)
         totalCount = photosToProcess.count
+        print("[LocationService] 找到 \(totalCount) 张待处理照片")
         
         guard totalCount > 0 else {
+            print("[LocationService] 没有需要处理的照片")
             isProcessing = false
             return
         }
         
-        // Step 2: Process each photo (with region caching optimization)
-        for (index, photoInfo) in photosToProcess.enumerated() {
+        // Step 2: Pre-build cache lookup map for O(1) access
+        print("[LocationService] 构建缓存索引...")
+        let cacheMap = await buildCacheMap(modelContext: modelContext)
+        print("[LocationService] 缓存索引包含 \(cacheMap.count) 个区域")
+        
+        // Step 3: Separate photos into cached (fast) and uncached (needs API)
+        var cachedPhotos: [(id: String, location: CLLocation)] = []
+        var uncachedPhotos: [(id: String, location: CLLocation)] = []
+        
+        for photoInfo in photosToProcess {
+            let roundedLat = photoInfo.location.coordinate.latitude.roundedTo(places: 0)
+            let roundedLon = photoInfo.location.coordinate.longitude.roundedTo(places: 0)
+            let cacheKey = "\(roundedLat),\(roundedLon)"
+            
+            if cacheMap[cacheKey] != nil {
+                cachedPhotos.append(photoInfo)
+            } else {
+                uncachedPhotos.append(photoInfo)
+            }
+        }
+        print("[LocationService] 分类完成: 缓存命中 \(cachedPhotos.count) 张, 需要API \(uncachedPhotos.count) 张")
+        
+        // Step 4: Process cached photos in rapid batches (no API delay needed)
+        if !cachedPhotos.isEmpty {
+            print("[LocationService] 开始处理缓存照片...")
+        }
+        let cacheBatchSize = 100
+        var cachedBatchCount = 0
+        for batch in cachedPhotos.chunked(into: cacheBatchSize) {
             guard !isCancelled else { break }
             
-            await geocodePhotoWithCache(photoInfo, modelContext: modelContext)
-            processedCount = index + 1
+            for photoInfo in batch {
+                guard !isCancelled else { break }
+                await processCachedPhoto(photoInfo, cacheMap: cacheMap, modelContext: modelContext)
+                processedCount += 1
+            }
+            cachedBatchCount += batch.count
+            print("[LocationService] 缓存进度: \(cachedBatchCount)/\(cachedPhotos.count) (\(Int(Double(cachedBatchCount) / Double(cachedPhotos.count) * 100))%)")
+            
+            // Periodic UI refresh after each batch
+            onRefreshNeeded?()
+            
+            // Tiny yield to keep UI responsive
+            try? await Task.sleep(nanoseconds: 1_000_000) // 1ms
+        }
+        
+        // Step 5: Process uncached photos (needs API calls with delays)
+        if !uncachedPhotos.isEmpty {
+            print("[LocationService] 开始处理需要API调用的照片...")
+        }
+        var apiCallIndex = 0
+        for photoInfo in uncachedPhotos {
+            guard !isCancelled else { break }
+            
+            await geocodePhotoWithAPI(photoInfo, modelContext: modelContext)
+            processedCount += 1
+            apiCallIndex += 1
+            
+            // Print progress every 10 API calls or at the end
+            if apiCallIndex % 10 == 0 || apiCallIndex == uncachedPhotos.count {
+                print("[LocationService] API进度: \(apiCallIndex)/\(uncachedPhotos.count) (\(Int(Double(apiCallIndex) / Double(uncachedPhotos.count) * 100))%)")
+            }
             
             // Periodic refresh for UI updates
             if processedCount % refreshBatchSize == 0 {
@@ -101,7 +160,7 @@ final class LocationService {
         }
         
         // Final refresh
-        print("[LocationService] 处理完成: 总计 \(totalCount), 缓存命中 \(skippedCount), API调用 \(geocodeCallCount)")
+        print("[LocationService] ✅ 处理完成: 总计 \(totalCount), 缓存命中 \(skippedCount), API调用 \(geocodeCallCount)")
         onRefreshNeeded?()
         isProcessing = false
     }
@@ -158,6 +217,155 @@ final class LocationService {
         }
     }
     
+    /// Build a cache map for O(1) lookup of already-geocoded regions
+    /// Key: "roundedLat,roundedLon" -> Value: city name (empty string = no location)
+    @MainActor
+    private func buildCacheMap(modelContext: ModelContext) async -> [String: String] {
+        let completedStatus = GeocodeStatus.completed.rawValue
+        let noLocationStatus = GeocodeStatus.noLocation.rawValue
+        
+        let descriptor = FetchDescriptor<PhotoLocationIndex>(
+            predicate: #Predicate {
+                $0.geocodeStatusRaw == completedStatus || $0.geocodeStatusRaw == noLocationStatus
+            }
+        )
+        
+        let existingIndexes = (try? modelContext.fetch(descriptor)) ?? []
+        
+        var cacheMap: [String: String] = [:]
+        for index in existingIndexes {
+            let key = "\(index.roundedLatitude),\(index.roundedLongitude)"
+            if cacheMap[key] == nil {
+                cacheMap[key] = index.locationName ?? ""
+            }
+        }
+        
+        return cacheMap
+    }
+    
+    /// Process a photo that has a cache hit (no API call needed)
+    @MainActor
+    private func processCachedPhoto(
+        _ photoInfo: (id: String, location: CLLocation),
+        cacheMap: [String: String],
+        modelContext: ModelContext
+    ) async {
+        let photoId = photoInfo.id
+        let location = photoInfo.location
+        let lat = location.coordinate.latitude
+        let lon = location.coordinate.longitude
+        let roundedLat = lat.roundedTo(places: 0)
+        let roundedLon = lon.roundedTo(places: 0)
+        let cacheKey = "\(roundedLat),\(roundedLon)"
+        
+        guard let cachedCityName = cacheMap[cacheKey] else { return }
+        
+        let index = PhotoLocationIndex(
+            photoIdentifier: photoId,
+            latitude: lat,
+            longitude: lon
+        )
+        index.locationName = cachedCityName.isEmpty ? nil : cachedCityName
+        index.geocodeStatus = cachedCityName.isEmpty ? .noLocation : .completed
+        index.processedAt = Date()
+        print("[LocationService] 📝 Insert PhotoLocationIndex (cached): \(photoId), city: \(cachedCityName)")
+        modelContext.insert(index)
+        
+        // Update LocationData count
+        if !cachedCityName.isEmpty {
+            await updateLocationData(
+                name: cachedCityName,
+                latitude: lat,
+                longitude: lon,
+                modelContext: modelContext
+            )
+        }
+        
+        do {
+            try modelContext.save()
+        } catch {
+            print("[LocationService] ❌ Save error (cached): \(error)")
+        }
+        skippedCount += 1
+    }
+    
+    /// Process a photo that requires an API call
+    @MainActor
+    private func geocodePhotoWithAPI(
+        _ photoInfo: (id: String, location: CLLocation),
+        modelContext: ModelContext
+    ) async {
+        let photoId = photoInfo.id
+        let location = photoInfo.location
+        let lat = location.coordinate.latitude
+        let lon = location.coordinate.longitude
+        
+        geocodeCallCount += 1
+        
+        let index = PhotoLocationIndex(
+            photoIdentifier: photoId,
+            latitude: lat,
+            longitude: lon
+        )
+        index.geocodeStatus = .processing
+        print("[LocationService] 📝 Insert PhotoLocationIndex (API geocodePhotoWithAPI): \(photoId)")
+        modelContext.insert(index)
+        
+        // Perform reverse geocoding
+        do {
+            let placemarks = try await geocoder.reverseGeocodeLocation(location)
+            
+            if let placemark = placemarks.first {
+                // Extract city-level location name
+                let cityName = placemark.locality
+                    ?? placemark.subAdministrativeArea
+                    ?? placemark.administrativeArea
+                    ?? placemark.country
+                    ?? "Unknown"
+                
+                index.locationName = cityName
+                index.geocodeStatus = .completed
+                index.processedAt = Date()
+                
+                print("[LocationService] 🗺️ 发现新位置: \(cityName) (坐标: \(String(format: "%.2f", lat)), \(String(format: "%.2f", lon)))")
+                
+                // Update or create LocationData for this city
+                await updateLocationData(
+                    name: cityName,
+                    latitude: lat,
+                    longitude: lon,
+                    modelContext: modelContext
+                )
+                
+                // Reset interval on success (match Easy project)
+                intervalTime = 0.5
+            } else {
+                index.geocodeStatus = .noLocation
+                index.processedAt = Date()
+                print("[LocationService] ⚠️ 无法解析位置 (坐标: \(String(format: "%.2f", lat)), \(String(format: "%.2f", lon)))")
+            }
+        } catch {
+            handleGeocodeError(error, for: index)
+            let nsError = error as NSError
+            if nsError.domain == kCLErrorDomain && nsError.code == 8 {
+                // Error 8 is "geocodeFoundNoResult" - not a real error, just no result for this location
+                print("[LocationService] ⚠️ 无法解析位置 (坐标: \(String(format: "%.2f", lat)), \(String(format: "%.2f", lon))) - 无结果")
+            } else {
+                print("[LocationService] ❌ 地理编码错误: \(error.localizedDescription) (code: \(nsError.code), 下次间隔: \(intervalTime)s)")
+            }
+        }
+        
+        do {
+            try modelContext.save()
+            print("[LocationService] ✅ Save success (geocodePhotoWithAPI): \(photoId)")
+        } catch {
+            print("[LocationService] ❌ Save error (API): \(error)")
+        }
+        
+        // Wait before next request to respect API limits
+        try? await Task.sleep(nanoseconds: UInt64(intervalTime * 1_000_000_000))
+    }
+    
     /// 基于区域缓存的地理编码处理
     /// 首先检查同一区域（0.1度范围）内是否已有解析结果，如有则直接复用
     @MainActor
@@ -168,8 +376,8 @@ final class LocationService {
         let lon = location.coordinate.longitude
         
         // 计算四舍五入后的坐标（约11公里精度）
-        let roundedLat = lat.roundedTo(places: 1)
-        let roundedLon = lon.roundedTo(places: 1)
+        let roundedLat = lat.roundedTo(places: 0)
+        let roundedLon = lon.roundedTo(places: 0)
         
         // Step 1: 查询同区域内是否已有解析结果
         if let cachedCityName = await findCachedLocation(
@@ -186,6 +394,7 @@ final class LocationService {
             index.locationName = cachedCityName.isEmpty ? nil : cachedCityName
             index.geocodeStatus = cachedCityName.isEmpty ? .noLocation : .completed
             index.processedAt = Date()
+            print("[LocationService] 📝 Insert PhotoLocationIndex (cache hit): \(photoId), city: \(cachedCityName)")
             modelContext.insert(index)
             
             // 更新 LocationData 计数
@@ -198,7 +407,12 @@ final class LocationService {
                 )
             }
             
-            try? modelContext.save()
+            do {
+                try modelContext.save()
+                print("[LocationService] ✅ Save success (cache hit): \(photoId)")
+            } catch {
+                print("[LocationService] ❌ Save error (cache hit): \(error)")
+            }
             skippedCount += 1
             return
         }
@@ -212,6 +426,7 @@ final class LocationService {
             longitude: lon
         )
         index.geocodeStatus = .processing
+        print("[LocationService] 📝 Insert PhotoLocationIndex (API processPhotoOptimized): \(photoId)")
         modelContext.insert(index)
         
         // Perform reverse geocoding
@@ -248,7 +463,12 @@ final class LocationService {
             handleGeocodeError(error, for: index)
         }
         
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+            print("[LocationService] ✅ Save success (processPhotoOptimized): \(photoId)")
+        } catch {
+            print("[LocationService] ❌ Save error (processPhotoOptimized): \(error)")
+        }
         
         // Wait before next request to respect API limits
         try? await Task.sleep(nanoseconds: UInt64(intervalTime * 1_000_000_000))
@@ -300,6 +520,7 @@ final class LocationService {
         
         if let existingLocation = try? modelContext.fetch(descriptor).first {
             existingLocation.photoCount += 1
+            print("[LocationService] 📝 Update LocationData: \(name), count: \(existingLocation.photoCount)")
         } else {
             let newLocation = LocationData(
                 name: name,
@@ -307,31 +528,60 @@ final class LocationService {
                 longitude: longitude
             )
             newLocation.photoCount = 1
+            print("[LocationService] 📝 Insert LocationData: \(name)")
             modelContext.insert(newLocation)
         }
     }
     
-    /// Handle geocoding errors with exponential backoff
+    /// Handle geocoding errors with exponential backoff (matching Easy project logic)
     private func handleGeocodeError(_ error: Error, for index: PhotoLocationIndex) {
         let nsError = error as NSError
         
-        // Check for rate limiting (error code 2 or network errors)
+        // Check for specific CLError codes
         if nsError.domain == kCLErrorDomain {
             switch CLError.Code(rawValue: nsError.code) {
-            case .network, .geocodeCanceled:
-                // Retry later - use exponential backoff
-                intervalTime = min(intervalTime * 2, 64)
-                index.geocodeStatus = .pending
-            case .geocodeFoundNoResult:
+            case .geocodeFoundNoResult, .geocodeFoundPartialResult:
+                // Error 8: No result found - this location cannot be resolved
+                // No need to wait, just mark as noLocation and continue
                 index.geocodeStatus = .noLocation
                 index.processedAt = Date()
+                intervalTime = 0  // No delay needed for this type of error
+            case .network, .geocodeCanceled:
+                // Network issues - use exponential backoff
+                index.geocodeStatus = .pending
+                if intervalTime < 0.5 {
+                    intervalTime = 0.25
+                }
+                intervalTime = min(intervalTime * 2, 64)
             default:
+                // Other errors - use exponential backoff
                 index.geocodeStatus = .failed
                 index.processedAt = Date()
+                if intervalTime < 0.5 {
+                    intervalTime = 0.25
+                }
+                intervalTime = min(intervalTime * 2, 64)
             }
         } else {
+            // Non-CLError - use exponential backoff
             index.geocodeStatus = .failed
             index.processedAt = Date()
+            if intervalTime < 0.5 {
+                intervalTime = 0.25
+            }
+            intervalTime = min(intervalTime * 2, 64)
+        }
+    }
+}
+
+// MARK: - Array Chunking Extension
+
+extension Array {
+    /// Split array into chunks of specified size
+    func chunked(into size: Int) -> [[Element]] {
+        guard size > 0 else { return [self] }
+        return stride(from: 0, to: count, by: size).map {
+            Array(self[$0..<Swift.min($0 + size, count)])
         }
     }
 }
