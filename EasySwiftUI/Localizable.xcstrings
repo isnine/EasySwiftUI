@@ -11,6 +11,21 @@
         }
       }
     },
+    "%lld photos" : {
+
+    },
+    "%lld photos pending" : {
+
+    },
+    "%lld photos pending scan" : {
+
+    },
+    "%lld photos with location data" : {
+
+    },
+    "%lld selected" : {
+
+    },
     "%lld x %lld" : {
       "localizations" : {
         "en" : {
@@ -21,10 +36,16 @@
         }
       }
     },
-    "%lld 张照片待扫描" : {
+    "%lld%%" : {
 
     },
-    "%lld%%" : {
+    "Allow Access" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cannot Access Photos" : {
 
     },
     "Date" : {
@@ -36,124 +57,169 @@
     "Dimensions" : {
 
     },
+    "Enter keywords to search categories, tags, and albums" : {
+
+    },
     "Latitude" : {
+
+    },
+    "Library" : {
+
+    },
+    "Local" : {
 
     },
     "Location" : {
 
     },
+    "Location Albums" : {
+
+    },
     "Longitude" : {
+
+    },
+    "New photos found" : {
+
+    },
+    "New photos with location" : {
+
+    },
+    "No albums" : {
+
+    },
+    "No Albums" : {
+
+    },
+    "No albums in your photo library yet" : {
+
+    },
+    "No location albums" : {
+
+    },
+    "No Photos" : {
+
+    },
+    "No photos in this album" : {
+
+    },
+    "No photos in your library yet" : {
+
+    },
+    "No type albums" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Photo Access Required" : {
 
     },
     "Photo Info" : {
 
     },
+    "Photos" : {
+
+    },
+    "Photos with location data will appear here" : {
+
+    },
+    "Please allow photo library access in Settings" : {
+
+    },
+    "Please grant access to your photo library to view and manage photos" : {
+
+    },
+    "Processing locations..." : {
+
+    },
+    "Recognizing photos..." : {
+
+    },
+    "Scan" : {
+
+    },
+    "Scan photos to organize by location automatically" : {
+
+    },
+    "Scan your photo library for auto categorization" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search Albums" : {
+
+    },
+    "Searching..." : {
+
+    },
+    "Select" : {
+
+    },
+    "Select items" : {
+
+    },
+    "Smart" : {
+
+    },
+    "Smart Recognition" : {
+
+    },
+    "Start Location Scan" : {
+
+    },
+    "Start Scan" : {
+
+    },
+    "System smart albums will appear here" : {
+
+    },
+    "Tap \"Start Location Scan\" to organize by location" : {
+
+    },
+    "Tap \"Start Scan\" to recognize photos" : {
+
+    },
     "Time" : {
 
     },
-    "允许访问" : {
+    "xiaozwan@outlook.com" : {
 
     },
-    "发现新照片" : {
+    "介绍" : {
 
     },
-    "取消" : {
+    "其他" : {
 
     },
-    "图库" : {
+    "反馈" : {
 
     },
-    "已选择 %lld 项" : {
+    "您的好评是对我最大的鼓励" : {
 
     },
-    "开始扫描" : {
+    "打赏支持" : {
 
     },
-    "您的照片库中还没有照片" : {
+    "版本" : {
 
     },
-    "您的照片库中还没有相册" : {
+    "简忆相册目前是一个为爱发电的项目，由独立开发者利用业余时间开发维护。如果你喜欢这个应用，欢迎给予支持和反馈，这将是我持续更新的最大动力。" : {
 
     },
-    "打开设置" : {
+    "给个好评" : {
 
     },
-    "扫描" : {
+    "设置" : {
 
     },
-    "扫描您的照片库以自动分类" : {
+    "评价" : {
 
     },
-    "搜索" : {
+    "请我喝杯咖啡" : {
 
     },
-    "搜索照片" : {
-
-    },
-    "无法访问照片" : {
-
-    },
-    "无结果" : {
-
-    },
-    "智能" : {
-
-    },
-    "智能识别" : {
-
-    },
-    "暂无照片" : {
-
-    },
-    "暂无相册" : {
-
-    },
-    "暂无类型相册" : {
-
-    },
-    "本地" : {
-
-    },
-    "正在识别照片..." : {
-
-    },
-    "没有找到匹配 \"%@\" 的照片" : {
-
-    },
-    "没有照片" : {
-
-    },
-    "没有相册" : {
-
-    },
-    "点击「开始扫描」识别照片" : {
-
-    },
-    "照片" : {
-
-    },
-    "系统智能相册将在这里显示" : {
-
-    },
-    "请在设置中允许访问照片库" : {
-
-    },
-    "请授权访问您的照片库以查看和管理照片" : {
-
-    },
-    "输入关键词搜索您的照片" : {
-
-    },
-    "这个相册中没有照片" : {
-
-    },
-    "选择" : {
-
-    },
-    "选择项目" : {
-
-    },
-    "需要访问照片" : {
+    "邮件反馈" : {
 
     }
   },

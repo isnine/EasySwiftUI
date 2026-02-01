@@ -9,9 +9,10 @@ import SwiftUI
 
 /// Categories for smart album filtering
 enum SmartAlbumCategory: String, CaseIterable, Identifiable {
-    case category = "类别"
-    case things = "事物"
-    case types = "类型"
+    case category = "Category"
+    case things = "Things"
+    case types = "Types"
+    case location = "Location"
     
     var id: String { rawValue }
 }

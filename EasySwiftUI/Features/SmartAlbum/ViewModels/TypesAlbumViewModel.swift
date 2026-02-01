@@ -36,13 +36,13 @@ private struct TypeAlbumDefinition {
     static let all: [TypeAlbumDefinition] = [
         TypeAlbumDefinition(
             subtype: .smartAlbumFavorites,
-            nameKey: "收藏",
+            nameKey: "Favorites",
             icon: "heart.fill",
             comment: "Favorites album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumScreenshots,
-            nameKey: "屏幕截图",
+            nameKey: "Screenshots",
             icon: "camera.viewfinder",
             comment: "Screenshots album name"
         ),
@@ -54,31 +54,31 @@ private struct TypeAlbumDefinition {
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumPanoramas,
-            nameKey: "全景",
+            nameKey: "Panoramas",
             icon: "pano.fill",
             comment: "Panoramas album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumVideos,
-            nameKey: "视频",
+            nameKey: "Videos",
             icon: "video.fill",
             comment: "Videos album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumSelfPortraits,
-            nameKey: "自拍",
+            nameKey: "Selfies",
             icon: "person.crop.square",
             comment: "Self Portraits album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumBursts,
-            nameKey: "连拍",
+            nameKey: "Bursts",
             icon: "square.stack.3d.down.right.fill",
             comment: "Bursts album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumDepthEffect,
-            nameKey: "人像",
+            nameKey: "Portrait",
             icon: "cube",
             comment: "Portrait mode photos album name"
         ),
@@ -90,37 +90,37 @@ private struct TypeAlbumDefinition {
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumSlomoVideos,
-            nameKey: "慢动作",
+            nameKey: "Slo-mo",
             icon: "slowmo",
             comment: "Slomo Videos album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumTimelapses,
-            nameKey: "延时摄影",
+            nameKey: "Time-lapse",
             icon: "timelapse",
             comment: "Timelapses album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumAnimated,
-            nameKey: "动图",
+            nameKey: "Animated",
             icon: "photo.stack",
             comment: "Animated Photos album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumCinematic,
-            nameKey: "电影效果",
+            nameKey: "Cinematic",
             icon: "video.badge.waveform.fill",
             comment: "Cinematic album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumLongExposures,
-            nameKey: "长曝光",
+            nameKey: "Long Exposure",
             icon: "moon.stars.fill",
             comment: "Long Exposures album name"
         ),
         TypeAlbumDefinition(
             subtype: .smartAlbumRecentlyAdded,
-            nameKey: "最近添加",
+            nameKey: "Recently Added",
             icon: "clock.fill",
             comment: "Recently Added album name"
         )
@@ -130,13 +130,13 @@ private struct TypeAlbumDefinition {
     @available(iOS 18, *)
     static let spatial = TypeAlbumDefinition(
         subtype: .smartAlbumSpatial,
-        nameKey: "空间照片",
+        nameKey: "Spatial",
         icon: "visionpro.fill",
         comment: "Spatial Photos album name"
     )
 }
 
-/// ViewModel for managing "Types" (类型) albums based on PHAssetCollectionSubtype
+/// ViewModel for managing "Types" albums based on PHAssetCollectionSubtype
 @Observable
 final class TypesAlbumViewModel {
     private(set) var albums: [TypeAlbum] = []

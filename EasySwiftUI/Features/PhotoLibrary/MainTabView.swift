@@ -22,15 +22,15 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab("照片", systemImage: "photo.fill", value: .photos) {
+            Tab("Photos", systemImage: "photo.fill", value: .photos) {
                 PhotoLibraryContentView(isSelectionMode: $isSelectionMode)
             }
 
-            Tab("智能", systemImage: "atom", value: .smartAlbums) {
+            Tab("Smart", systemImage: "atom", value: .smartAlbums) {
                 SmartAlbumView(selectedCategory: $selectedSmartCategory)
             }
 
-            Tab("本地", systemImage: "square.stack.fill", value: .localAlbums) {
+            Tab("Local", systemImage: "square.stack.fill", value: .localAlbums) {
                 LocalAlbumView()
             }
 
@@ -38,6 +38,7 @@ struct MainTabView: View {
                 SearchView(searchText: $searchText)
             }
         }
+        .searchable(text: $searchText)
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: selectedTab == .smartAlbums) {
                 SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)

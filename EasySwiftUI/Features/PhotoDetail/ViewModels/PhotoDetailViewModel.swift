@@ -14,7 +14,7 @@ import UIKit
 final class PhotoDetailViewModel {
     private(set) var currentIndex: Int
     private(set) var photos: [PhotoDetail]
-    private(set) var fullSizeImage: UIImage?
+    private(set) var currentDisplayedImage: UIImage?
     private(set) var isLoading = false
     private(set) var showControls = true
     
@@ -28,7 +28,7 @@ final class PhotoDetailViewModel {
     var formattedDate: String {
         guard let date = currentPhoto?.creationDate else { return "" }
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy年M月d日"
+        formatter.dateFormat = "MMM d, yyyy"
         return formatter.string(from: date)
     }
     
@@ -54,7 +54,7 @@ final class PhotoDetailViewModel {
     func goToPhoto(at index: Int) {
         guard index >= 0 && index < photos.count else { return }
         currentIndex = index
-        fullSizeImage = nil
+        currentDisplayedImage = nil
     }
     
     func goToNextPhoto() {
@@ -100,7 +100,7 @@ final class PhotoDetailViewModel {
             }
         }
         
-        fullSizeImage = image
+        currentDisplayedImage = image
         isLoading = false
     }
     
@@ -181,6 +181,48 @@ final class PhotoDetailViewModel {
     func toggleControls() {
         withAnimation(.easeInOut(duration: 0.2)) {
             showControls.toggle()
+        }
+    }
+    
+    /// Updates the currently displayed image (called by PhotoPageView when image loads)
+    func setCurrentDisplayedImage(_ image: UIImage?) {
+        currentDisplayedImage = image
+    }
+    
+    /// Returns the current photo's image for sharing.
+    /// Returns cached image if available, otherwise loads it.
+    func getImageForSharing() async -> UIImage? {
+        // Return cached image if available
+        if let cached = currentDisplayedImage {
+            return cached
+        }
+        
+        // Fall back to loading if no cached image
+        guard let photo = currentPhoto else { return nil }
+        
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .highQualityFormat
+        options.isNetworkAccessAllowed = true
+        options.isSynchronous = false
+        
+        let targetSize = CGSize(
+            width: CGFloat(photo.pixelWidth),
+            height: CGFloat(photo.pixelHeight)
+        )
+        
+        return await withCheckedContinuation { continuation in
+            var hasResumed = false
+            imageManager.requestImage(
+                for: photo.asset,
+                targetSize: targetSize,
+                contentMode: .aspectFit,
+                options: options
+            ) { image, info in
+                let isDegraded = (info?[PHImageResultIsDegradedKey] as? Bool) ?? false
+                guard !hasResumed, !isDegraded else { return }
+                hasResumed = true
+                continuation.resume(returning: image)
+            }
         }
     }
     

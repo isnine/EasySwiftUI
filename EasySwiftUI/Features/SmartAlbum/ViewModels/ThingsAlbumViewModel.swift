@@ -24,7 +24,7 @@ struct ThingAlbum: Identifiable, Hashable {
     }
 }
 
-/// ViewModel for managing "Things" (事物) albums
+/// ViewModel for managing "Things" albums
 @Observable
 final class ThingsAlbumViewModel {
     private(set) var albums: [ThingAlbum] = []

@@ -20,7 +20,7 @@ struct LocalAlbumView: View {
     var body: some View {
         NavigationStack {
             contentView
-                .navigationTitle("本地")
+                .navigationTitle("Local")
                 .background(Color(.systemGroupedBackground))
                 .onAppear {
                     if albumService.authorizationStatus == .authorized || 
@@ -66,10 +66,10 @@ struct LocalAlbumView: View {
                     Image(systemName: "rectangle.stack.badge.plus")
                         .font(.system(size: 60))
                         .foregroundStyle(.secondary)
-                    Text("没有相册")
+                    Text("No Albums")
                         .font(.title2)
                         .fontWeight(.semibold)
-                    Text("您的照片库中还没有相册")
+                    Text("No albums in your photo library yet")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -83,7 +83,7 @@ struct LocalAlbumView: View {
                         )) {
                             AlbumCardView(
                                 title: album.title,
-                                subtitle: "\(album.photoCount) 张照片",
+                                subtitle: "\(album.photoCount) photos",
                                 coverImage: albumService.coverImages[album.id]
                             )
                         }

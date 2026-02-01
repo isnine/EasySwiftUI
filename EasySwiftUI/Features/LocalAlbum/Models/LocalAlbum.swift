@@ -27,7 +27,7 @@ struct LocalAlbum: Identifiable, Hashable {
     
     init(assetCollection: PHAssetCollection) {
         self.id = assetCollection.localIdentifier
-        self.title = assetCollection.localizedTitle ?? "未命名相册"
+        self.title = assetCollection.localizedTitle ?? "Unnamed Album"
         self.assetCollection = assetCollection
         
         // Count photos in the album

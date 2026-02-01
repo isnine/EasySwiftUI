@@ -29,11 +29,11 @@ struct PhotoAccessView: View {
     
     private var requestAccessView: some View {
         ContentUnavailableView {
-            Label("需要访问照片", systemImage: "photo.badge.plus")
+            Label("Photo Access Required", systemImage: "photo.badge.plus")
         } description: {
-            Text("请授权访问您的照片库以查看和管理照片")
+            Text("Please grant access to your photo library to view and manage photos")
         } actions: {
-            Button("允许访问") {
+            Button("Allow Access") {
                 Task {
                     await onRequestAccess()
                 }
@@ -44,11 +44,11 @@ struct PhotoAccessView: View {
     
     private var deniedAccessView: some View {
         ContentUnavailableView {
-            Label("无法访问照片", systemImage: "exclamationmark.triangle")
+            Label("Cannot Access Photos", systemImage: "exclamationmark.triangle")
         } description: {
-            Text("请在设置中允许访问照片库")
+            Text("Please allow photo library access in Settings")
         } actions: {
-            Button("打开设置") {
+            Button("Open Settings") {
                 if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(settingsURL)
                 }
@@ -62,9 +62,9 @@ struct PhotoAccessView: View {
 struct EmptyAlbumsView: View {
     var body: some View {
         ContentUnavailableView(
-            "没有相册",
+            "No Albums",
             systemImage: "rectangle.stack.badge.plus",
-            description: Text("您的照片库中还没有相册")
+            description: Text("No albums in your photo library yet")
         )
     }
 }

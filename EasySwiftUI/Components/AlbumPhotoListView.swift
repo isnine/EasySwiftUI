@@ -42,9 +42,9 @@ struct AlbumPhotoListView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if photoItems.isEmpty {
                 ContentUnavailableView(
-                    "暂无照片",
+                    "No Photos",
                     systemImage: "photo.on.rectangle.angled",
-                    description: Text("这个相册中没有照片")
+                    description: Text("No photos in this album")
                 )
             } else {
                 PhotoGridView(
@@ -123,12 +123,12 @@ struct AlbumPhotoListView: View {
 
 #Preview("With Photo IDs") {
     NavigationStack {
-        AlbumPhotoListView(title: "宠物", photoIds: [])
+        AlbumPhotoListView(title: "Pets", photoIds: [])
     }
 }
 
 #Preview("With Asset Collection") {
     NavigationStack {
-        AlbumPhotoListView(title: "相机胶卷", assetCollection: PHAssetCollection())
+        AlbumPhotoListView(title: "Camera Roll", assetCollection: PHAssetCollection())
     }
 }

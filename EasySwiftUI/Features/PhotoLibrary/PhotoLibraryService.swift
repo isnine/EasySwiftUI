@@ -11,9 +11,9 @@ import UIKit
 
 /// Time segment for grouping photos
 enum TimeSegment: String, CaseIterable, Identifiable {
-    case years = "年"
-    case months = "月"
-    case all = "全部"
+    case years = "Years"
+    case months = "Months"
+    case all = "All"
     
     var id: String { rawValue }
 }

@@ -27,7 +27,7 @@ struct CategoryAlbum: Identifiable, Hashable {
     }
 }
 
-/// ViewModel for managing "Category" (类别) albums
+/// ViewModel for managing "Category" albums
 @Observable
 final class CategoryAlbumViewModel {
     private(set) var albums: [CategoryAlbum] = []

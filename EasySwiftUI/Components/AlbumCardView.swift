@@ -73,8 +73,8 @@ struct AlbumCardView: View {
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
     ], spacing: 12) {
-        AlbumCardView(title: "风景", subtitle: "4,119 张照片", coverImage: nil)
-        AlbumCardView(title: "人物", subtitle: "2,847 张照片", coverImage: nil)
+        AlbumCardView(title: "Landscape", subtitle: "4,119 photos", coverImage: nil)
+        AlbumCardView(title: "People", subtitle: "2,847 photos", coverImage: nil)
     }
     .padding()
 }

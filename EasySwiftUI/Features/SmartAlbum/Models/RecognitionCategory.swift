@@ -20,17 +20,17 @@ enum RecognitionCategory: String, CaseIterable, Identifiable, Codable {
     
     var id: String { rawValue }
     
-    /// Display name in Chinese
+    /// Display name in English
     var displayName: String {
         switch self {
-        case .landscape: return "风景"
-        case .pet: return "宠物"
-        case .animal: return "动物"
-        case .building: return "建筑"
-        case .food: return "美食"
-        case .people: return "人物"
-        case .text: return "文本"
-        case .other: return "其他"
+        case .landscape: return "Landscape"
+        case .pet: return "Pets"
+        case .animal: return "Animals"
+        case .building: return "Buildings"
+        case .food: return "Food"
+        case .people: return "People"
+        case .text: return "Text"
+        case .other: return "Other"
         }
     }
     

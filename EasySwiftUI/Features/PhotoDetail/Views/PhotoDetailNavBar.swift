@@ -64,7 +64,7 @@ struct PhotoDetailNavBar: View {
         
         VStack {
             PhotoDetailNavBar(
-                formattedDate: "2025年12月24日",
+                formattedDate: "Dec 24, 2025",
                 formattedTime: "18:34",
                 containsPeople: true,
                 onBack: {}

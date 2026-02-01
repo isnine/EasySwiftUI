@@ -17,8 +17,8 @@ struct PhotoDetailView: View {
     @Environment(\.dismiss) private var dismiss
     
     @State private var viewModel: PhotoDetailViewModel
-    @State private var showShareSheet = false
     @State private var showInfoSheet = false
+    @State private var shareItem: ShareItem?
     
     init(photoItems: [PhotoItem], initialIndex: Int) {
         _viewModel = State(initialValue: PhotoDetailViewModel(
@@ -58,6 +58,7 @@ struct PhotoDetailView: View {
                             PhotoPageView(
                                 photo: photo,
                                 viewModel: viewModel,
+                                isCurrentPage: index == viewModel.currentIndex,
                                 onTap: { viewModel.toggleControls() }
                             )
                             .tag(index)
@@ -86,7 +87,13 @@ struct PhotoDetailView: View {
                             // Toolbar
                             PhotoToolbar(
                                 isFavorite: viewModel.currentPhoto?.isFavorite ?? false,
-                                onShare: { showShareSheet = true },
+                                onShare: {
+                                    Task {
+                                        if let image = await viewModel.getImageForSharing() {
+                                            shareItem = ShareItem(image: image)
+                                        }
+                                    }
+                                },
                                 onFavorite: { Task { await viewModel.toggleFavorite() } },
                                 onInfo: { showInfoSheet = true },
                                 onDelete: {
@@ -112,6 +119,9 @@ struct PhotoDetailView: View {
             PhotoInfoSheet(photo: viewModel.currentPhoto)
                 .presentationDetents([.medium, .large])
         }
+        .sheet(item: $shareItem) { item in
+            ShareSheet(items: [item.image])
+        }
     }
 }
 
@@ -119,6 +129,7 @@ struct PhotoDetailView: View {
 private struct PhotoPageView: View {
     let photo: PhotoDetail
     let viewModel: PhotoDetailViewModel
+    let isCurrentPage: Bool
     var onTap: () -> Void
     
     @State private var image: UIImage?
@@ -141,6 +152,17 @@ private struct PhotoPageView: View {
             )
             image = await viewModel.loadThumbnail(for: photo, size: size)
             isLoading = false
+            
+            // Cache image in ViewModel for sharing if this is current page
+            if isCurrentPage {
+                viewModel.setCurrentDisplayedImage(image)
+            }
+        }
+        .onChange(of: isCurrentPage) { _, isCurrent in
+            // Update cached image when this page becomes current
+            if isCurrent {
+                viewModel.setCurrentDisplayedImage(image)
+            }
         }
     }
 }
@@ -185,6 +207,23 @@ private struct PhotoInfoSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
     }
+}
+
+/// Wrapper to make UIImage identifiable for sheet(item:) presentation
+private struct ShareItem: Identifiable {
+    let id = UUID()
+    let image: UIImage
+}
+
+/// A SwiftUI wrapper for UIActivityViewController to enable system sharing
+private struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 #Preview {
