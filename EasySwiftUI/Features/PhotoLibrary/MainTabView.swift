@@ -38,8 +38,10 @@ struct MainTabView: View {
                 SearchView(searchText: $searchText)
             }
         }
+        .tabViewStyle(.sidebarAdaptable)
         .searchable(text: $searchText)
         #if os(iOS)
+        .defaultAdaptableTabBarPlacement(.sidebar)
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: selectedTab == .smartAlbums) {
                 SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
