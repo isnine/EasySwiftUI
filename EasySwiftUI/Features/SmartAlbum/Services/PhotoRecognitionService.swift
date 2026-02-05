@@ -9,8 +9,13 @@ import Foundation
 import Photos
 import SwiftData
 import SwiftUI
-import UIKit
 import Vision
+
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Service for recognizing photos using Apple Vision framework
 @Observable
@@ -256,7 +261,7 @@ final class PhotoRecognitionService {
                 options: options
             ) { image, _ in
                 guard let uiImage = image,
-                      let ciImage = CIImage(image: uiImage)
+                      let ciImage = CIImage(platformImage: uiImage)
                 else {
                     continuation.resume(returning: nil)
                     return

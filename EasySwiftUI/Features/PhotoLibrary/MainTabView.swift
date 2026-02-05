@@ -39,10 +39,12 @@ struct MainTabView: View {
             }
         }
         .searchable(text: $searchText)
+        #if os(iOS)
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: selectedTab == .smartAlbums) {
                 SmartAlbumCategoryPicker(selectedCategory: $selectedSmartCategory)
         }
+        #endif
     }
 }
 

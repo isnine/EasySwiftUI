@@ -8,7 +8,12 @@
 import Photos
 import SwiftData
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Main view displaying smart albums with scanning capability
 struct SmartAlbumView: View {
@@ -65,7 +70,7 @@ struct SmartAlbumView: View {
             contentView
                 .navigationTitle("Smart")
                 .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
+                    ToolbarItem(placement: .platformTopBarTrailing) {
                         Button {
                             showSettings = true
                         } label: {
@@ -301,7 +306,7 @@ struct SmartAlbumView: View {
                 .tint(.primary)
         }
         .padding()
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.platformSecondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -472,7 +477,7 @@ struct SmartAlbumView: View {
                 .tint(.primary)
         }
         .padding()
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.platformSecondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -514,7 +519,7 @@ struct SmartAlbumView: View {
             }
         }
         .padding()
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.platformSecondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -556,7 +561,7 @@ struct SmartAlbumView: View {
             }
         }
         .padding()
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.platformSecondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -685,7 +690,7 @@ private struct SmartAlbumCardView: View {
     let icon: String?
     let coverPhotoId: String?
     
-    @State private var coverImage: UIImage?
+    @State private var coverImage: PlatformImage?
     
     private static let imageManager = PHCachingImageManager()
     
@@ -733,7 +738,7 @@ private struct SmartAlbumCardView: View {
     @ViewBuilder
     private var coverImageView: some View {
         if let image = coverImage {
-            Image(uiImage: image)
+            Image(platformImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
         } else {
@@ -773,7 +778,7 @@ private struct SmartAlbumCardView: View {
         
         let targetSize = CGSize(width: 400, height: 400)
         
-        let image: UIImage? = await withCheckedContinuation { continuation in
+        let image: PlatformImage? = await withCheckedContinuation { continuation in
             var hasResumed = false
             Self.imageManager.requestImage(
                 for: asset,

@@ -7,11 +7,17 @@
 
 import SwiftUI
 
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
 /// A reusable card view for displaying albums with cover image, title, and subtitle
 struct AlbumCardView: View {
     let title: String
     let subtitle: String
-    let coverImage: UIImage?
+    let coverImage: PlatformImage?
     var cornerRadius: CGFloat = 16
     
     var body: some View {
@@ -47,7 +53,7 @@ struct AlbumCardView: View {
     @ViewBuilder
     private var coverImageView: some View {
         if let image = coverImage {
-            Image(uiImage: image)
+            Image(platformImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
         } else {

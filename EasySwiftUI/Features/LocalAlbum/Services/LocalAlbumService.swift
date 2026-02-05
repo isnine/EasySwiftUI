@@ -8,6 +8,12 @@
 import Photos
 import SwiftUI
 
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
 /// Service for managing local photo albums
 @Observable
 final class LocalAlbumService {
@@ -18,7 +24,7 @@ final class LocalAlbumService {
     
     private(set) var albums: [LocalAlbum] = []
     private(set) var isLoading = false
-    private(set) var coverImages: [String: UIImage] = [:]
+    private(set) var coverImages: [String: PlatformImage] = [:]
     
     private let imageManager = PHCachingImageManager()
     
@@ -81,7 +87,7 @@ final class LocalAlbumService {
     }
     
     /// Load a thumbnail image for a specific asset
-    func loadThumbnail(for asset: PHAsset) async -> UIImage? {
+    func loadThumbnail(for asset: PHAsset) async -> PlatformImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = .highQualityFormat
         options.resizeMode = .exact

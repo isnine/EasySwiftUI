@@ -24,7 +24,7 @@ struct LocalAlbumView: View {
         NavigationStack {
             contentView
                 .navigationTitle("Local")
-                .background(Color(.systemGroupedBackground))
+                .background(Color.platformSystemGroupedBackground)
                 .onAppear {
                     if permissionManager.hasAccess {
                         if albumService.albums.isEmpty && !albumService.isLoading {

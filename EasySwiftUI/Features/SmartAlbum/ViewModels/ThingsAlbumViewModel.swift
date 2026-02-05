@@ -9,7 +9,12 @@ import Foundation
 import Photos
 import SwiftData
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Represents a "thing" album based on a unique Vision tag
 struct ThingAlbum: Identifiable, Hashable {
@@ -28,7 +33,7 @@ struct ThingAlbum: Identifiable, Hashable {
 @Observable
 final class ThingsAlbumViewModel {
     private(set) var albums: [ThingAlbum] = []
-    private(set) var coverImages: [String: UIImage] = [:]
+    private(set) var coverImages: [String: PlatformImage] = [:]
     private(set) var isLoading = false
     
     private let imageManager = PHCachingImageManager()
@@ -94,7 +99,7 @@ final class ThingsAlbumViewModel {
         }
     }
     
-    private func loadThumbnail(for photoId: String) async -> UIImage? {
+    private func loadThumbnail(for photoId: String) async -> PlatformImage? {
         let fetchResult = PHAsset.fetchAssets(
             withLocalIdentifiers: [photoId],
             options: nil

@@ -56,7 +56,7 @@ struct PhotoGridView: View {
                 .padding(.bottom, isSelectionMode ? 80 : 0)
             }
         }
-        .fullScreenCover(item: $selectedPhotoIndex) { index in
+        .fullScreenCoverOrSheet(item: $selectedPhotoIndex) { index in
             PhotoDetailView(
                 photoItems: photoItems,
                 initialIndex: index

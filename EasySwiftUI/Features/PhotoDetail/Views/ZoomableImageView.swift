@@ -9,12 +9,14 @@ import SwiftUI
 
 #if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
 #endif
 
 /// A view that displays an image with zoom and pan gestures
 /// Only enables drag gesture when zoomed in, allowing TabView swipe when at 1x scale
 struct ZoomableImageView: View {
-    let image: UIImage
+    let image: PlatformImage
     var onTap: (() -> Void)?
     
     @State private var scale: CGFloat = 1.0
@@ -32,7 +34,7 @@ struct ZoomableImageView: View {
     
     var body: some View {
         GeometryReader { geometry in
-            Image(uiImage: image)
+            Image(platformImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .scaleEffect(scale)
@@ -112,5 +114,9 @@ struct ZoomableImageView: View {
 }
 
 #Preview {
+    #if canImport(UIKit)
     ZoomableImageView(image: UIImage(systemName: "photo")!)
+    #elseif canImport(AppKit)
+    ZoomableImageView(image: NSImage(systemSymbolName: "photo", accessibilityDescription: nil)!)
+    #endif
 }

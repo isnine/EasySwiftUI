@@ -7,7 +7,12 @@
 
 import Photos
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// A view displaying a single photo thumbnail with optional badges
 struct PhotoThumbnailView: View {
@@ -18,14 +23,14 @@ struct PhotoThumbnailView: View {
     var isSelected: Bool = false
     var onTap: (() -> Void)?
     
-    @State private var thumbnailImage: UIImage?
+    @State private var thumbnailImage: PlatformImage?
     
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             // Thumbnail image
             Group {
                 if let image = thumbnailImage {
-                    Image(uiImage: image)
+                    Image(platformImage: image)
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                 } else {

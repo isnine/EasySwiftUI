@@ -56,7 +56,7 @@ struct AlbumPhotoListView: View {
             }
         }
         .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayModeLarge()
         .task {
             await loadPhotos()
         }

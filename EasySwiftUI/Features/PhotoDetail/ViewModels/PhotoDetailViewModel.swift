@@ -7,14 +7,19 @@
 
 import Photos
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// ViewModel for managing photo detail state and actions
 @Observable
 final class PhotoDetailViewModel {
     private(set) var currentIndex: Int
     private(set) var photos: [PhotoDetail]
-    private(set) var currentDisplayedImage: UIImage?
+    private(set) var currentDisplayedImage: PlatformImage?
     private(set) var isLoading = false
     private(set) var showControls = true
     
@@ -104,7 +109,7 @@ final class PhotoDetailViewModel {
         isLoading = false
     }
     
-    func loadThumbnail(for photo: PhotoDetail, size: CGSize) async -> UIImage? {
+    func loadThumbnail(for photo: PhotoDetail, size: CGSize) async -> PlatformImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = .opportunistic
         options.resizeMode = .fast
@@ -185,13 +190,13 @@ final class PhotoDetailViewModel {
     }
     
     /// Updates the currently displayed image (called by PhotoPageView when image loads)
-    func setCurrentDisplayedImage(_ image: UIImage?) {
+    func setCurrentDisplayedImage(_ image: PlatformImage?) {
         currentDisplayedImage = image
     }
     
     /// Returns the current photo's image for sharing.
     /// Returns cached image if available, otherwise loads it.
-    func getImageForSharing() async -> UIImage? {
+    func getImageForSharing() async -> PlatformImage? {
         // Return cached image if available
         if let cached = currentDisplayedImage {
             return cached

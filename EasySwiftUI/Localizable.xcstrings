@@ -14,9 +14,6 @@
     "%lld photos" : {
 
     },
-    "%lld photos pending" : {
-
-    },
     "%lld photos pending scan" : {
 
     },
@@ -35,6 +32,9 @@
           }
         }
       }
+    },
+    "%lld 张照片待识别" : {
+
     },
     "%lld%%" : {
 
@@ -76,12 +76,6 @@
 
     },
     "Longitude" : {
-
-    },
-    "New photos found" : {
-
-    },
-    "New photos with location" : {
 
     },
     "No albums" : {
@@ -135,9 +129,6 @@
     "Recognizing photos..." : {
 
     },
-    "Scan" : {
-
-    },
     "Scan photos to organize by location automatically" : {
 
     },
@@ -157,6 +148,9 @@
 
     },
     "Select items" : {
+
+    },
+    "Sharing not available on macOS" : {
 
     },
     "Smart" : {
@@ -195,6 +189,9 @@
     "反馈" : {
 
     },
+    "发现新照片" : {
+
+    },
     "您的好评是对我最大的鼓励" : {
 
     },
@@ -208,6 +205,9 @@
 
     },
     "给个好评" : {
+
+    },
+    "继续识别" : {
 
     },
     "设置" : {

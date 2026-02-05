@@ -32,13 +32,13 @@ struct PhotoLibraryContentView: View {
                 }
             }
             .navigationTitle("Library")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayModeLarge()
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .platformTopBarTrailing) {
                     toolbarContent
                 }
             }
-            .toolbar(isSelectionMode ? .hidden : .visible, for: .tabBar)
+            .toolbarVisibilityForTabBar(isSelectionMode ? .hidden : .visible)
             .animation(.easeInOut(duration: 0.25), value: isSelectionMode)
         }
         .checkPhotoPermissionOnActive()
@@ -109,9 +109,7 @@ struct PhotoLibraryContentView: View {
             Text("Please allow photo library access in Settings")
         } actions: {
             Button("Open Settings") {
-                if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(settingsURL)
-                }
+                openSystemSettings()
             }
             .buttonStyle(.glass)
         }

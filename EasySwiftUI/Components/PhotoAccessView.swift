@@ -49,9 +49,7 @@ struct PhotoAccessView: View {
             Text("Please allow photo library access in Settings")
         } actions: {
             Button("Open Settings") {
-                if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(settingsURL)
-                }
+                openSystemSettings()
             }
             .buttonStyle(.glass)
         }

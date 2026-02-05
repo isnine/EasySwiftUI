@@ -8,7 +8,12 @@
 import Foundation
 import Photos
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Represents a system smart album type (e.g., Screenshots, Favorites, Live Photos)
 struct TypeAlbum: Identifiable, Hashable {
@@ -140,7 +145,7 @@ private struct TypeAlbumDefinition {
 @Observable
 final class TypesAlbumViewModel {
     private(set) var albums: [TypeAlbum] = []
-    private(set) var coverImages: [String: UIImage] = [:]
+    private(set) var coverImages: [String: PlatformImage] = [:]
     private(set) var isLoading = false
     
     private let imageManager = PHCachingImageManager()
@@ -242,7 +247,7 @@ final class TypesAlbumViewModel {
         }
     }
     
-    private func loadThumbnail(for photoId: String) async -> UIImage? {
+    private func loadThumbnail(for photoId: String) async -> PlatformImage? {
         let fetchResult = PHAsset.fetchAssets(
             withLocalIdentifiers: [photoId],
             options: nil

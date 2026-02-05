@@ -10,6 +10,8 @@ import SwiftUI
 
 #if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
 #endif
 
 /// Full-screen photo detail view with Liquid Glass UI
@@ -31,7 +33,7 @@ struct PhotoDetailView: View {
         GeometryReader { geometry in
             ZStack {
                 // Background - adapts to system appearance
-                Color(.systemBackground).ignoresSafeArea()
+                Color.platformSystemBackground.ignoresSafeArea()
                 
                 // Main content
                 VStack(spacing: 0) {
@@ -65,7 +67,9 @@ struct PhotoDetailView: View {
                             .tag(index)
                         }
                     }
+                    #if os(iOS)
                     .tabViewStyle(.page(indexDisplayMode: .never))
+                    #endif
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     
                     Spacer()
@@ -114,8 +118,12 @@ struct PhotoDetailView: View {
             }
             .animation(.easeInOut(duration: 0.2), value: viewModel.showControls)
         }
+        #if os(iOS)
         .navigationBarHidden(true)
         .statusBarHidden(!viewModel.showControls)
+        #else
+        .toolbar(.hidden)
+        #endif
         .sheet(isPresented: $showInfoSheet) {
             PhotoInfoSheet(photo: viewModel.currentPhoto)
                 .presentationDetents([.medium, .large])
@@ -133,7 +141,7 @@ private struct PhotoPageView: View {
     let isCurrentPage: Bool
     var onTap: () -> Void
     
-    @State private var image: UIImage?
+    @State private var image: PlatformImage?
     @State private var isLoading = true
     
     var body: some View {
@@ -205,17 +213,18 @@ private struct PhotoInfoSheet: View {
                 }
             }
             .navigationTitle("Photo Info")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayModeInline()
         }
     }
 }
 
-/// Wrapper to make UIImage identifiable for sheet(item:) presentation
+/// Wrapper to make PlatformImage identifiable for sheet(item:) presentation
 private struct ShareItem: Identifiable {
     let id = UUID()
-    let image: UIImage
+    let image: PlatformImage
 }
 
+#if canImport(UIKit)
 /// A SwiftUI wrapper for UIActivityViewController to enable system sharing
 private struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
@@ -226,6 +235,18 @@ private struct ShareSheet: UIViewControllerRepresentable {
     
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
+#elseif canImport(AppKit)
+/// A SwiftUI wrapper for NSSharingServicePicker to enable system sharing on macOS
+private struct ShareSheet: View {
+    let items: [Any]
+    
+    var body: some View {
+        // On macOS, we typically use NSSharingServicePicker differently
+        // For now, provide a simple placeholder
+        Text("Sharing not available on macOS")
+    }
+}
+#endif
 
 #Preview {
     PhotoDetailView(photoItems: [], initialIndex: 0)

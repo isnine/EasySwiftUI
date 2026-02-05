@@ -7,7 +7,12 @@
 
 import Photos
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Time segment for grouping photos
 enum TimeSegment: String, CaseIterable, Identifiable {
@@ -93,7 +98,7 @@ final class PhotoLibraryService {
     }
     
     /// Load thumbnail for a specific asset
-    func loadThumbnail(for asset: PHAsset, targetSize: CGSize) async -> UIImage? {
+    func loadThumbnail(for asset: PHAsset, targetSize: CGSize) async -> PlatformImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = .opportunistic
         options.resizeMode = .fast

@@ -9,7 +9,12 @@ import Foundation
 import Photos
 import SwiftData
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// Represents a category album (one of the 8 major categories)
 struct CategoryAlbum: Identifiable, Hashable {
@@ -31,7 +36,7 @@ struct CategoryAlbum: Identifiable, Hashable {
 @Observable
 final class CategoryAlbumViewModel {
     private(set) var albums: [CategoryAlbum] = []
-    private(set) var coverImages: [String: UIImage] = [:]
+    private(set) var coverImages: [String: PlatformImage] = [:]
     private(set) var isLoading = false
     
     private let imageManager = PHCachingImageManager()
@@ -102,7 +107,7 @@ final class CategoryAlbumViewModel {
         }
     }
     
-    private func loadThumbnail(for photoId: String) async -> UIImage? {
+    private func loadThumbnail(for photoId: String) async -> PlatformImage? {
         let fetchResult = PHAsset.fetchAssets(
             withLocalIdentifiers: [photoId],
             options: nil

@@ -10,13 +10,15 @@ import SwiftUI
 
 #if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
 #endif
 
 /// Horizontal scrolling thumbnail strip for quick photo navigation
 struct ThumbnailScrubber: View {
     let photos: [PhotoDetail]
     @Binding var selectedIndex: Int
-    var onLoadThumbnail: (PhotoDetail, CGSize) async -> UIImage?
+    var onLoadThumbnail: (PhotoDetail, CGSize) async -> PlatformImage?
     
     private let thumbnailSize: CGFloat = 52
     private let spacing: CGFloat = 4
@@ -57,14 +59,14 @@ private struct ThumbnailItem: View {
     let photo: PhotoDetail
     let size: CGFloat
     let isSelected: Bool
-    var onLoadThumbnail: (PhotoDetail, CGSize) async -> UIImage?
+    var onLoadThumbnail: (PhotoDetail, CGSize) async -> PlatformImage?
     
-    @State private var thumbnailImage: UIImage?
+    @State private var thumbnailImage: PlatformImage?
     
     var body: some View {
         Group {
             if let image = thumbnailImage {
-                Image(uiImage: image)
+                Image(platformImage: image)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
             } else {

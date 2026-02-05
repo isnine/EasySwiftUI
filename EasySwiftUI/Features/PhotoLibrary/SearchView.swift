@@ -8,7 +8,12 @@
 import Photos
 import SwiftData
 import SwiftUI
+
+#if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 // MARK: - Search Result Model
 
@@ -101,7 +106,7 @@ final class SearchViewModel {
     
     var searchText = ""
     private(set) var results: [SearchResult] = []
-    private(set) var coverImages: [String: UIImage] = [:]
+    private(set) var coverImages: [String: PlatformImage] = [:]
     private(set) var isSearching = false
     
     // MARK: - Private Properties
@@ -312,7 +317,7 @@ final class SearchViewModel {
     }
     
     /// Load a thumbnail image for a photo ID
-    private func loadThumbnail(for photoId: String) async -> UIImage? {
+    private func loadThumbnail(for photoId: String) async -> PlatformImage? {
         let fetchResult = PHAsset.fetchAssets(
             withLocalIdentifiers: [photoId],
             options: nil
@@ -357,7 +362,7 @@ final class SearchViewModel {
 /// A cell view displaying a search result with cover image and info
 struct SearchResultCell: View {
     let result: SearchResult
-    let coverImage: UIImage?
+    let coverImage: PlatformImage?
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -386,7 +391,7 @@ struct SearchResultCell: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
         }
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.platformSecondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
     
@@ -395,7 +400,7 @@ struct SearchResultCell: View {
     @ViewBuilder
     private var coverImageView: some View {
         if let image = coverImage {
-            Image(uiImage: image)
+            Image(platformImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fill)
         } else {
@@ -450,7 +455,7 @@ struct SearchView: View {
         NavigationStack {
             contentView
                 .navigationTitle("Search")
-                .background(Color(.systemGroupedBackground))
+                .background(Color.platformSystemGroupedBackground)
         }
         .onChange(of: searchText) { _, newValue in
             viewModel.searchText = newValue
