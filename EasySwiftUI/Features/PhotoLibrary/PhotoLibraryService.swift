@@ -44,7 +44,11 @@ struct PhotoItem: Identifiable, Hashable {
 /// Service for managing photo library access and data
 @Observable
 final class PhotoLibraryService {
-    private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
+    /// Authorization status - delegated to shared PhotoPermissionManager
+    var authorizationStatus: PHAuthorizationStatus {
+        PhotoPermissionManager.shared.authorizationStatus
+    }
+    
     private(set) var photoItems: [PhotoItem] = []
     private(set) var isLoading = false
     
@@ -52,22 +56,15 @@ final class PhotoLibraryService {
     private var fetchResult: PHFetchResult<PHAsset>?
     
     init() {
-        checkAuthorizationStatus()
-    }
-    
-    /// Check current authorization status
-    func checkAuthorizationStatus() {
-        authorizationStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        // Authorization is now managed by PhotoPermissionManager
     }
     
     /// Request photo library access
+    @MainActor
     func requestAuthorization() async {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-        await MainActor.run {
-            self.authorizationStatus = status
-            if status == .authorized || status == .limited {
-                self.fetchAllPhotos()
-            }
+        await PhotoPermissionManager.shared.requestAuthorization()
+        if PhotoPermissionManager.shared.hasAccess {
+            fetchAllPhotos()
         }
     }
     

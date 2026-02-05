@@ -77,7 +77,7 @@ private struct ThumbnailItem: View {
         .overlay {
             if isSelected {
                 RoundedRectangle(cornerRadius: 4)
-                    .stroke(Color.white, lineWidth: 2)
+                    .stroke(Color.primary, lineWidth: 2)
             }
         }
         .opacity(isSelected ? 1.0 : 0.6)

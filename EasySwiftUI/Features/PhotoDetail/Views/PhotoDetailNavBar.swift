@@ -21,9 +21,10 @@ struct PhotoDetailNavBar: View {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.primary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .frame(width: 44, height: 44)
             .glassEffect(.regular.interactive(), in: .circle)
             
             Spacer()

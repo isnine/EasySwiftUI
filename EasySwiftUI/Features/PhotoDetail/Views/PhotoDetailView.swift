@@ -30,8 +30,8 @@ struct PhotoDetailView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                // Background
-                Color.black.ignoresSafeArea()
+                // Background - adapts to system appearance
+                Color(.systemBackground).ignoresSafeArea()
                 
                 // Main content
                 VStack(spacing: 0) {
@@ -45,6 +45,7 @@ struct PhotoDetailView: View {
                         )
                         .padding(.top, 8)
                         .transition(.opacity.combined(with: .move(edge: .top)))
+                        .zIndex(1) // Ensure nav bar is above TabView for gesture priority
                     }
                     
                     Spacer()
@@ -141,7 +142,7 @@ private struct PhotoPageView: View {
                 ZoomableImageView(image: image, onTap: onTap)
             } else {
                 ProgressView()
-                    .tint(.white)
+                    .tint(.primary)
             }
         }
         .task {

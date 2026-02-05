@@ -158,15 +158,16 @@ final class PhotoRecognitionService {
             
             // Process results and add new tasks
             for await (photoId, tags) in group {
-                if let tags = tags {
-                    let categories = CategoryKeywords.assignCategories(tags: tags)
-                    let photoTag = PhotoTag(
-                        photoId: photoId,
-                        tags: tags,
-                        categories: categories.map { $0.rawValue }
-                    )
-                    pendingRecords.append(photoTag)
-                }
+                // Always save a PhotoTag record, even if recognition failed (empty tags)
+                // This prevents re-processing the same photos on next launch
+                let validTags = tags ?? []
+                let categories = CategoryKeywords.assignCategories(tags: validTags)
+                let photoTag = PhotoTag(
+                    photoId: photoId,
+                    tags: validTags,
+                    categories: categories.map { $0.rawValue }
+                )
+                pendingRecords.append(photoTag)
                 
                 await MainActor.run {
                     self.processedCount += 1

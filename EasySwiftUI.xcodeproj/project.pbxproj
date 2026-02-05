@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		15114FE5BA9B3E71F5312DA1 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693D419F94862CC75DE9CF36 /* LocationService.swift */; };
+		A1B2C3D4E5F6789012345678 /* PhotoPermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6789012345679 /* PhotoPermissionManager.swift */; };
 		2F204B7BBF84152FB6C542D6 /* LocationAlbumViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D44339AE7774A58CC76048 /* LocationAlbumViewModel.swift */; };
 		B168449795D2F7D3AA192B35 /* PhotoLocationIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB24EECA5E072497C1B2EBE /* PhotoLocationIndex.swift */; };
 		CEB6F3612F2B75E000EEED46 /* AlbumCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6F3332F2B75E000EEED46 /* AlbumCardView.swift */; };
@@ -47,6 +48,7 @@
 
 /* Begin PBXFileReference section */
 		5DB24EECA5E072497C1B2EBE /* PhotoLocationIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PhotoLocationIndex.swift; path = EasySwiftUI/Features/LocationAlbum/Models/PhotoLocationIndex.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6789012345679 /* PhotoPermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPermissionManager.swift; sourceTree = "<group>"; };
 		68994320B547EBA35B6BA5CD /* SettingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingView.swift; path = EasySwiftUI/Features/Setting/Views/SettingView.swift; sourceTree = SOURCE_ROOT; };
 		693D419F94862CC75DE9CF36 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocationService.swift; path = EasySwiftUI/Features/LocationAlbum/Services/LocationService.swift; sourceTree = SOURCE_ROOT; };
 		90D44339AE7774A58CC76048 /* LocationAlbumViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocationAlbumViewModel.swift; path = EasySwiftUI/Features/LocationAlbum/ViewModels/LocationAlbumViewModel.swift; sourceTree = SOURCE_ROOT; };
@@ -206,6 +208,7 @@
 				CEB6F34A2F2B75E000EEED46 /* MainTabView.swift */,
 				CEB6F34B2F2B75E000EEED46 /* PhotoLibraryContentView.swift */,
 				CEB6F34C2F2B75E000EEED46 /* PhotoLibraryService.swift */,
+				A1B2C3D4E5F6789012345679 /* PhotoPermissionManager.swift */,
 				CEB6F34D2F2B75E000EEED46 /* PhotoThumbnailView.swift */,
 				CEB6F34E2F2B75E000EEED46 /* SearchView.swift */,
 			);
@@ -373,6 +376,7 @@
 				CEB6F36F2F2B75E000EEED46 /* MainTabView.swift in Sources */,
 				CEB6F3702F2B75E000EEED46 /* PhotoLibraryContentView.swift in Sources */,
 				CEB6F3712F2B75E000EEED46 /* PhotoLibraryService.swift in Sources */,
+				A1B2C3D4E5F6789012345678 /* PhotoPermissionManager.swift in Sources */,
 				CEB6F3722F2B75E000EEED46 /* PhotoThumbnailView.swift in Sources */,
 				CEB6F3732F2B75E000EEED46 /* SearchView.swift in Sources */,
 				CEB6F3742F2B75E000EEED46 /* PhotoTag.swift in Sources */,

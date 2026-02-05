@@ -61,7 +61,7 @@ private struct CategoryTab: View {
                 // Underline indicator
                 if placement == .expanded {
                     Capsule()
-                        .fill(isSelected ? Color.teal : Color.clear)
+                        .fill(isSelected ? Color.primary : Color.clear)
                         .frame(height: 2)
                         .frame(width: isSelected ? 24 : 0)
                 }

@@ -26,7 +26,7 @@ struct MainTabView: View {
                 PhotoLibraryContentView(isSelectionMode: $isSelectionMode)
             }
 
-            Tab("Smart", systemImage: "atom", value: .smartAlbums) {
+            Tab("Smart", systemImage: "sparkles", value: .smartAlbums) {
                 SmartAlbumView(selectedCategory: $selectedSmartCategory)
             }
 

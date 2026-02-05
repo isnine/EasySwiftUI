@@ -128,7 +128,7 @@ struct SmartAlbumView: View {
             
             Image(systemName: "sparkles.rectangle.stack")
                 .font(.system(size: 64))
-                .foregroundStyle(.teal)
+                .foregroundStyle(.primary)
             
             VStack(spacing: 8) {
                 Text("Smart Recognition")
@@ -155,7 +155,7 @@ struct SmartAlbumView: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(width: 200, height: 50)
-                    .background(.teal)
+                    .background(.primary)
                     .clipShape(Capsule())
             }
             
@@ -174,13 +174,14 @@ struct SmartAlbumView: View {
         } else {
             ScrollView {
                 // Scanning progress banner (shown during scanning)
+                // Types don't need recognition - they use system smart albums directly
                 if selectedCategory == .location {
                     if locationService.isProcessing {
                         locationProcessingBanner
                     } else if locationService.pendingCount > 0 && hasLocationScanned {
                         locationRescanBanner
                     }
-                } else {
+                } else if selectedCategory == .category || selectedCategory == .things {
                     if recognitionService.isScanning {
                         scanningProgressBanner
                     }
@@ -189,6 +190,7 @@ struct SmartAlbumView: View {
                         rescanBanner
                     }
                 }
+                // .types: No banner needed - uses PHAssetCollection directly
                 
                 LazyVGrid(columns: columns, spacing: 12) {
                     switch selectedCategory {
@@ -265,7 +267,7 @@ struct SmartAlbumView: View {
         VStack(spacing: 8) {
             HStack {
                 Image(systemName: "sparkles")
-                    .foregroundStyle(.teal)
+                    .foregroundStyle(.primary)
                     .symbolEffect(.pulse, options: .repeating)
                 
                 VStack(alignment: .leading, spacing: 2) {
@@ -284,7 +286,7 @@ struct SmartAlbumView: View {
                 Text("\(Int(recognitionService.progress * 100))%")
                     .font(.subheadline)
                     .fontWeight(.medium)
-                    .foregroundStyle(.teal)
+                    .foregroundStyle(.primary)
                     .monospacedDigit()
                 
                 Button("Cancel") {
@@ -296,7 +298,7 @@ struct SmartAlbumView: View {
             
             ProgressView(value: recognitionService.progress)
                 .progressViewStyle(.linear)
-                .tint(.teal)
+                .tint(.primary)
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground))
@@ -393,7 +395,7 @@ struct SmartAlbumView: View {
             
             Image(systemName: "mappin.and.ellipse")
                 .font(.system(size: 64))
-                .foregroundStyle(.teal)
+                .foregroundStyle(.primary)
             
             VStack(spacing: 8) {
                 Text("Location Albums")
@@ -421,7 +423,7 @@ struct SmartAlbumView: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(width: 220, height: 50)
-                    .background(.teal)
+                    .background(.primary)
                     .clipShape(Capsule())
             }
             
@@ -436,7 +438,7 @@ struct SmartAlbumView: View {
         VStack(spacing: 8) {
             HStack {
                 Image(systemName: "mappin.circle.fill")
-                    .foregroundStyle(.teal)
+                    .foregroundStyle(.primary)
                     .symbolEffect(.pulse, options: .repeating)
                 
                 VStack(alignment: .leading, spacing: 2) {
@@ -455,7 +457,7 @@ struct SmartAlbumView: View {
                 Text("\(Int(locationService.progress * 100))%")
                     .font(.subheadline)
                     .fontWeight(.medium)
-                    .foregroundStyle(.teal)
+                    .foregroundStyle(.primary)
                     .monospacedDigit()
                 
                 Button("Cancel") {
@@ -467,7 +469,7 @@ struct SmartAlbumView: View {
             
             ProgressView(value: locationService.progress)
                 .progressViewStyle(.linear)
-                .tint(.teal)
+                .tint(.primary)
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground))
@@ -481,7 +483,7 @@ struct SmartAlbumView: View {
     private var locationRescanBanner: some View {
         HStack {
             Image(systemName: "mappin.circle.fill")
-                .foregroundStyle(.teal)
+                .foregroundStyle(.primary)
                 .font(.title3)
             
             VStack(alignment: .leading, spacing: 2) {
@@ -507,7 +509,7 @@ struct SmartAlbumView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .background(.teal)
+                    .background(.primary)
                     .clipShape(Capsule())
             }
         }
@@ -523,7 +525,7 @@ struct SmartAlbumView: View {
     private var rescanBanner: some View {
         HStack {
             Image(systemName: "sparkles")
-                .foregroundStyle(.teal)
+                .foregroundStyle(.primary)
                 .font(.title3)
             
             VStack(alignment: .leading, spacing: 2) {
@@ -549,7 +551,7 @@ struct SmartAlbumView: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .background(.teal)
+                    .background(.primary)
                     .clipShape(Capsule())
             }
         }

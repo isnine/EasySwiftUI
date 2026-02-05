@@ -11,7 +11,11 @@ import SwiftUI
 /// Service for managing local photo albums
 @Observable
 final class LocalAlbumService {
-    private(set) var authorizationStatus: PHAuthorizationStatus = .notDetermined
+    /// Authorization status - delegated to shared PhotoPermissionManager
+    var authorizationStatus: PHAuthorizationStatus {
+        PhotoPermissionManager.shared.authorizationStatus
+    }
+    
     private(set) var albums: [LocalAlbum] = []
     private(set) var isLoading = false
     private(set) var coverImages: [String: UIImage] = [:]
@@ -19,22 +23,15 @@ final class LocalAlbumService {
     private let imageManager = PHCachingImageManager()
     
     init() {
-        checkAuthorizationStatus()
-    }
-    
-    /// Check current authorization status
-    func checkAuthorizationStatus() {
-        authorizationStatus = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        // Authorization is now managed by PhotoPermissionManager
     }
     
     /// Request photo library access
+    @MainActor
     func requestAuthorization() async {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-        await MainActor.run {
-            self.authorizationStatus = status
-            if status == .authorized || status == .limited {
-                self.fetchAlbums()
-            }
+        await PhotoPermissionManager.shared.requestAuthorization()
+        if PhotoPermissionManager.shared.hasAccess {
+            fetchAlbums()
         }
     }
     

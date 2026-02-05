@@ -14,10 +14,13 @@ struct PhotoLibraryContentView: View {
     @Binding var isSelectionMode: Bool
     @State private var selectedItems: Set<String> = []
     
+    /// Track permission manager for UI updates
+    private var permissionManager: PhotoPermissionManager { PhotoPermissionManager.shared }
+    
     var body: some View {
         NavigationStack {
             Group {
-                switch photoService.authorizationStatus {
+                switch permissionManager.authorizationStatus {
                 case .authorized, .limited:
                     photoGridContent
                 case .notDetermined:
@@ -37,6 +40,13 @@ struct PhotoLibraryContentView: View {
             }
             .toolbar(isSelectionMode ? .hidden : .visible, for: .tabBar)
             .animation(.easeInOut(duration: 0.25), value: isSelectionMode)
+        }
+        .checkPhotoPermissionOnActive()
+        .onReceive(NotificationCenter.default.publisher(for: PhotoPermissionManager.photoLibraryDidChangeNotification)) { _ in
+            // Reload photos when permission changes or library updates
+            if permissionManager.hasAccess && photoService.photoItems.isEmpty {
+                photoService.fetchAllPhotos()
+            }
         }
     }
     

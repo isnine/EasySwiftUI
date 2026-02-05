@@ -12,6 +12,9 @@ import SwiftUI
 struct LocalAlbumView: View {
     @State private var albumService = LocalAlbumService()
     
+    /// Track permission manager for UI updates
+    private var permissionManager: PhotoPermissionManager { PhotoPermissionManager.shared }
+    
     private let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
@@ -23,19 +26,25 @@ struct LocalAlbumView: View {
                 .navigationTitle("Local")
                 .background(Color(.systemGroupedBackground))
                 .onAppear {
-                    if albumService.authorizationStatus == .authorized || 
-                       albumService.authorizationStatus == .limited {
+                    if permissionManager.hasAccess {
                         if albumService.albums.isEmpty && !albumService.isLoading {
                             albumService.fetchAlbums()
                         }
                     }
                 }
         }
+        .checkPhotoPermissionOnActive()
+        .onReceive(NotificationCenter.default.publisher(for: PhotoPermissionManager.photoLibraryDidChangeNotification)) { _ in
+            // Reload albums when permission changes or library updates
+            if permissionManager.hasAccess && albumService.albums.isEmpty {
+                albumService.fetchAlbums()
+            }
+        }
     }
     
     @ViewBuilder
     private var contentView: some View {
-        switch albumService.authorizationStatus {
+        switch permissionManager.authorizationStatus {
         case .authorized, .limited:
             albumContent
         case .notDetermined:
@@ -43,7 +52,7 @@ struct LocalAlbumView: View {
                 await albumService.requestAuthorization()
             }
         case .denied, .restricted:
-            PhotoAccessView(authorizationStatus: albumService.authorizationStatus) {
+            PhotoAccessView(authorizationStatus: permissionManager.authorizationStatus) {
                 await albumService.requestAuthorization()
             }
         @unknown default:

@@ -22,9 +22,10 @@ struct PhotoToolbar: View {
                 Image(systemName: "square.and.arrow.up")
                     .font(.system(size: 20))
                     .foregroundStyle(.primary)
+                    .frame(width: 56, height: 56)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .frame(width: 56, height: 56)
             .glassEffect(.regular.interactive(), in: .circle)
             
             Spacer()
@@ -48,9 +49,10 @@ struct PhotoToolbar: View {
                 Image(systemName: "trash")
                     .font(.system(size: 20))
                     .foregroundStyle(.primary)
+                    .frame(width: 56, height: 56)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .frame(width: 56, height: 56)
             .glassEffect(.regular.interactive(), in: .circle)
         }
         .padding(.horizontal, 20)
@@ -66,9 +68,10 @@ private struct ToolbarButton: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 20))
+                .frame(width: 56, height: 56)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .frame(width: 56, height: 56)
     }
 }
 
